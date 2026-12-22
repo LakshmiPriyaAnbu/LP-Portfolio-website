@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lakshmipriyaanbu.github.io/LP-Portfolio-website/sitemap.xml

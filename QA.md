@@ -1,0 +1,19 @@
+# Portfolio v2 — verification
+
+## Executed in this session
+
+- Chromium browser visual inspection: light and dark desktop, mobile-width dark layout, desktop and mobile-width story dialog, résumé preview.
+- Gallery: next/previous controls, real mouse drag on desktop and 390px layout, selected slide updates, drag does not open story, project click opens correct story, keyboard arrow selection.
+- Story: next step updates, close, and direct standalone project page contains all five steps.
+- Professional project filters/search, including no-results state, and domain selection.
+- Theme: light/dark switching, reload persistence, and quick mode exposes content without scroll reveal.
+- MiniRedis simulation: SET, GET, DEL.
+- Responsive iframe checks at nominal 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px; all final document widths matched available viewport widths. At 320px, an intrinsic-width project exhibition overflow was identified, fixed and retested.
+- Seven generated role-specific PDFs read successfully by Poppler, with selectable Lakshmi Priya A text and one page each. Browser résumé role selection rendered; download control clicked.
+- Static test: 14 HTML pages, no missing local file/fragment links or duplicate IDs. Node syntax checks passed for four JavaScript files.
+
+## Remaining verification limits
+
+The browser installed in the local shell is unavailable; the provided automated Playwright test suite could not be executed end-to-end in that environment. Browser interaction checks above used the available cloud Chromium preview. Mobile layouts were tested using iframe viewport widths and mouse interactions, not physical touch hardware or native Safari/Firefox. Native touch uses browser scrolling and CSS snap (no intrusive pointer interception). Test actual phone swipes, cross-browser behavior, reduced motion, assistive technology and measured Lighthouse performance before production release. No claim is made of a guaranteed WCAG compliance score, Lighthouse score, or real-user Core Web Vitals.
+
+External demos are linked from project repositories; their current uptime is not assumed. The previous GitHub Pages production branch is untouched.
