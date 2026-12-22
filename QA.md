@@ -1,6 +1,14 @@
 # Portfolio v2 — verification
 
-## Executed in this session
+## Executed in the cinematic restoration
+
+- Desktop visual: restored original bold hero, authentic portrait, dark globe panel, and appearance icon. Native wheel scrolling moved the active aspect from 01 to 02, and the canvas stayed pinned; dragging changed 02 to 03 at the same scroll position. Globe keyboard ArrowRight selected the next aspect.
+- Appearance menu displayed Light, Dark and Use device setting; Dark updated the navigation and page.
+- Native scroll through MiniRedis changed the chapter to 02 / 04, switched the screenshot to shot-datatypes.webp, and highlighted the matching narrative beat.
+- Responsive preview iframe checks at nominal 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px: document width matched viewport width at all nine widths. At 390px, clicking the globe changed the aspect, and scrolling pinned the panel and updated the domain.
+- Static HTML link/ID checks and JavaScript syntax checks. No physical mobile device or full automated browser suite available.
+
+## Earlier V2 checks (before cinematic restoration)
 
 - Chromium browser visual inspection: light and dark desktop, mobile-width dark layout, desktop and mobile-width story dialog, résumé preview.
 - Gallery: next/previous controls, real mouse drag on desktop and 390px layout, selected slide updates, drag does not open story, project click opens correct story, keyboard arrow selection.
@@ -14,6 +22,6 @@
 
 ## Remaining verification limits
 
-The browser installed in the local shell is unavailable; the provided automated Playwright test suite could not be executed end-to-end in that environment. Browser interaction checks above used the available cloud Chromium preview. Mobile layouts were tested using iframe viewport widths and mouse interactions, not physical touch hardware or native Safari/Firefox. Native touch uses browser scrolling and CSS snap (no intrusive pointer interception). Test actual phone swipes, cross-browser behavior, reduced motion, assistive technology and measured Lighthouse performance before production release. No claim is made of a guaranteed WCAG compliance score, Lighthouse score, or real-user Core Web Vitals.
+The browser installed in the local shell is unavailable; the provided automated Playwright test suite could not be executed end-to-end in that environment. Browser interaction checks above used the available cloud Chromium preview. Mobile layouts were tested using iframe viewport widths and mouse interactions, not physical touch hardware or native Safari/Firefox. The reel uses native touch scrolling and CSS snap. The globe reserves horizontal drags while permitting vertical page scroll. Test actual phone swipes, cross-browser behavior, reduced motion, assistive technology and measured Lighthouse performance before production release. No claim is made of a guaranteed WCAG compliance score, Lighthouse score, or real-user Core Web Vitals.
 
 External demos are linked from project repositories; their current uptime is not assumed. The previous GitHub Pages production branch is untouched.

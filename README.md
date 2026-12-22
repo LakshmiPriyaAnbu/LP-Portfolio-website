@@ -1,6 +1,6 @@
 # Lakshmi Priya A — Portfolio v2
 
-An editorial, interactive engineering portfolio, built with plain HTML, CSS and vanilla JavaScript. The v2 branch is a review branch; production GitHub Pages continues to deploy from main until intentionally merged.
+A cinematic, scroll-driven engineering portfolio, built with plain HTML, CSS and vanilla JavaScript. The v2 branch is a review branch; production GitHub Pages continues to deploy from main until intentionally merged.
 
 ## Run locally
 
@@ -12,9 +12,9 @@ Open http://localhost:8765. No build, API keys, network packages, framework, or 
 
 ## Design
 
-Warm ivory, charcoal and terracotta in light mode; ink, warm-white and coral in dark mode. Georgia display type, system sans-serif and monospace metadata; all local/system fonts. Appearance defaults to the operating-system setting and allows persistent System / Light / Dark choices. The portrait and project screenshots originate from the existing portfolio and public project documentation. Professional diagrams and demos are explicitly conceptual.
+Warm ivory, charcoal and terracotta in light mode; ink, warm-white and coral in dark mode. Bold system sans-serif display type, outlined hero lettering and monospace metadata; all local/system fonts. Appearance defaults to the operating-system setting and allows persistent System / Light / Dark choices. The portrait and project screenshots originate from the existing portfolio and public project documentation. Professional diagrams and demos are explicitly conceptual.
 
-The hero reel uses native touch scrolling and CSS scroll snapping; mouse dragging works with pointer capture, movement feedback, and click suppression. Keyboard arrows/Home/End, labeled controls and direct project links provide alternate paths. Native dialog case studies restore focus and can be read instead as standalone indexable pages. Scroll-linked progress, small photo parallax, image reveals, chapter transitions and magnetic controls are intentionally restrained. Reduced-motion and Quick mode retain all information without decorative movement. No orbit animation loop, remote fonts, third-party analytics or artificial loading gate.
+The project reel uses native touch scrolling and CSS scroll snapping; mouse dragging works with pointer capture, movement feedback, and click suppression. Keyboard arrows/Home/End, labeled controls and direct project links provide alternate paths. Native dialog case studies restore focus and can be read instead as standalone indexable pages. The scroll-linked hero holds a canvas-projected globe in place as six engineering chapters pass it, changing the domain, accent, symbol, and orientation. Drag, tap, arrows, and direct choices also control the globe. Selected project stories pin actual product screenshots and update them with four narrative beats. Reduced-motion and Quick mode retain the information without pinning or decorative scroll motion. No continuous orbit animation loop, remote fonts, third-party analytics or artificial loading gate.
 
 ## Maintain
 
@@ -22,6 +22,7 @@ The hero reel uses native touch scrolling and CSS scroll snapping; mouse draggin
 - cases.json: authoritative case narratives. Edit and run `python scripts/generate_cases.py` to regenerate cases.js, standalone projects and sitemap.
 - style.css: adaptive tokens, layout, motion and component states.
 - app.js: project reel, stories, filter/search, skills, timeline and simulations.
+- story-motion.js: scroll-driven globe, pointer and keyboard controls, adaptive sticky project narratives.
 - theme.js: pre-paint theme preference and synchronization.
 - resume.html / resume.js: role- and skill-tailored selectable PDFs; original public résumé is a fallback.
 - assets/: optimized WebP portrait and actual project screenshots.
@@ -34,6 +35,7 @@ No salary expectations or business-services section is exposed. AI and ethical s
 
 ```sh
 node --check app.js
+node --check story-motion.js
 node --check cases.js
 node --check theme.js
 node --check resume.js
