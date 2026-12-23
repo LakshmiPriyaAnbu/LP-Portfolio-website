@@ -1,6 +1,13 @@
 # Portfolio v2 — verification
 
-## Executed in the cinematic restoration
+## Executed in the photo-led revision
+
+- Eight local WebP scene photographs, approximately 532 KB total on disk; actual screenshots retained. Hero, globe, project stages and transition photographs use full-width imagery.
+- Desktop cloud Chromium: confirmed natural scroll changes globe backdrop, domain, and orientation; selecting a domain changes the scene directly. Confirmed the MiniRedis problem photograph transitions to actual screenshots at chapters 02 and 04; manual selection changes chapter 03 and its screenshot.
+- At six viewport widths after the full-bleed adjustment, page width and project stage width matched the viewport. The broader layout was tested from 320 to 1920px across nine widths. At 320 and 390px, GitQuest and SpendWise challenge chapter content fit the visible project stage without vertical overflow.
+- Local HTML links/IDs, image files, and JavaScript syntax checked. Updated regression expectations for the chapter-to-screenshot mapping. The automated browser suite still needs to be run on a full local browser installation.
+
+## Executed in the prior cinematic restoration
 
 - Desktop visual: restored original bold hero, authentic portrait, dark globe panel, and appearance icon. Native wheel scrolling moved the active aspect from 01 to 02, and the canvas stayed pinned; dragging changed 02 to 03 at the same scroll position. Globe keyboard ArrowRight selected the next aspect.
 - Appearance menu displayed Light, Dark and Use device setting; Dark updated the navigation and page.

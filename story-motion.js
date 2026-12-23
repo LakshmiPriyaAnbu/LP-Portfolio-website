@@ -2,6 +2,7 @@
 (function(){
   const q=(s,el=document)=>el.querySelector(s), qa=(s,el=document)=>[...el.querySelectorAll(s)];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const compact=matchMedia('(max-height:590px), (max-width:340px) and (max-height:720px)');
   const isQuick=()=>document.body.classList.contains('index-mode');
   const panel=q('.orbit-explorer'); if(!panel)return;
   const surface=q('#orbit-surface'),canvas=q('#orb'),ctx=canvas.getContext('2d');
@@ -9,20 +10,24 @@
   const aspects=steps.map((step,i)=>({
     label:q('.orbit-step-label',step).textContent,
     title:q('h2',step).textContent,copy:q('p:not(.orbit-step-label)',step).textContent,
-    key:step.id.replace('aspect-',''),
+    key:step.id.replace('aspect-',''),tech:q('.aspect-tech',step).textContent,
+    image:['scene-connected.webp','scene-git.webp','scene-embedded.webp','scene-quality.webp','scene-server.webp','scene-security.webp'][i],
     color:['#ff805b','#8bb8ff','#99dabb','#ffd083','#b4b6ff','#79d8dc'][i],
     symbol:['⌘','{ }','⌁','✓','✳','⟐'][i]
   }));
+  const orbitImage=q('#orbit-image');
+  let imageRequest=0;
+  function changeBackdrop(img,url){if(!img||img.getAttribute('src')===url)return;const ticket=++imageRequest;img.src=url;img.decode?.().then(()=>{if(ticket===imageRequest&&!reduced.matches&&!isQuick()){img.getAnimations().forEach(a=>a.cancel());img.animate([{opacity:.15,transform:'scale(1.045)'},{opacity:.86,transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.2,.75,.2,1)'})}}).catch(()=>{})}
   let index=0,seen=-1,phase=0,drag=null,suppress=false,W=0,H=0,dpr=1,paintQueued=0,scrollQueued=0,scrollInView=true;
   const normalize=i=>(i+aspects.length)%aspects.length;
   function select(i,{rotate=true}={}){
     index=normalize(i);const d=aspects[index];
     panel.style.setProperty('--orbit-accent',d.color);q('#orbit-count').textContent=String(index+1).padStart(2,'0')+' / 06';
     q('#orbit-domain').textContent=d.label.toUpperCase();q('#orbit-idea').textContent=d.title;q('#orbit-copy').textContent=d.copy;
-    q('#orbit-symbol').textContent=d.symbol;q('#orbit-link').textContent='Explore '+d.label.toLowerCase()+' ↗';
+    q('#orbit-tech').textContent=d.tech;changeBackdrop(orbitImage,'assets/'+d.image);q('#orbit-symbol').textContent=d.symbol;q('#orbit-link').textContent='Explore '+d.label.toLowerCase()+' ↗';
     buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===index)));
     steps.forEach((step,n)=>{step.classList.toggle('aspect-active',n===index);if(n===index)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current')});
-    if(rotate)phase=index*.93;queuePaint();
+    if(rotate){phase=index*.93;q('.orbit-progress span').style.width=((index+1)/aspects.length*100)+'%'}queuePaint();
   }
   function resize(){
     const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
@@ -63,27 +68,61 @@
   surface.addEventListener('click',e=>{if(suppress&&e.detail!==0){suppress=false;e.preventDefault();return}suppress=false;select(index+1)});
   q('#orbit-link').addEventListener('click',()=>setSkill(aspects[index].key));
   qa('[data-skill-link]').forEach(a=>a.addEventListener('click',()=>setSkill(a.dataset.skillLink)));
-  const stories=qa('.scroll-story').map(article=>({article,visual:q('.build-visual',article),beats:qa('.project-beat',article),tabs:qa('.screen-tab',article),indicator:q('.scroll-case-step',article),bar:q('.project-scroll-progress i',article),seen:-1}));
+  const storyImage={'redis':'scene-redis.webp','git':'scene-git.webp','spend':'scene-spend.webp'};
+  const stories=qa('.scroll-story').map(article=>{
+    const visual=q('.build-visual',article),key=article.dataset.story;
+    const background=document.createElement('div');background.className='project-context';
+    const img=document.createElement('img');img.src='assets/'+storyImage[key];img.alt='';img.loading='lazy';img.decoding='async';img.width=1600;img.height=900;background.append(img);
+    visual.prepend(background);
+    const credit=document.createElement('span');credit.className='scene-credit project-credit';credit.textContent='Illustrative scene';visual.append(credit);
+    const story={article,visual,beats:qa('.project-beat',article),tabs:qa('.screen-tab',article),indicator:q('.scroll-case-step',article),bar:q('.project-scroll-progress i',article),chapters:qa('[data-chapter]',article),label:q('.scene-beat-label',article),title:q('.scene-beat-title',article),description:q('.scene-beat-description',article),seen:-1,current:0};
+    story.chapters.forEach((button,i)=>button.addEventListener('click',()=>selectProjectBeat(story,i,true)));
+    story.tabs.forEach(button=>button.addEventListener('click',()=>{if(story.current===0)visual.classList.remove('scene-problem')}));
+    selectProjectBeat(story,0,false);
+    return story;
+  });
+  function selectProjectBeat(story,n,manual=false){
+    const beat=story.beats[n];if(!beat)return;
+    story.current=n;
+    story.indicator.textContent=String(n+1).padStart(2,'0')+' / 04';
+    story.beats.forEach((b,i)=>b.classList.toggle('beat-active',i===n));
+    story.chapters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+    story.label.textContent=q('.beat-label',beat).textContent.replace(/^\d+\s*\/\s*/,'');
+    story.title.textContent=q('h4',beat).textContent;
+    story.description.textContent=beat.dataset.sceneSummary;
+    const tab=story.tabs[Math.min(Math.max(0,n-1),story.tabs.length-1)];if(tab&&!tab.classList.contains('active'))tab.click();
+    story.visual.classList.toggle('scene-problem',n===0);
+    if(manual&&story.bar)story.bar.style.width=((n+1)/story.beats.length*100)+'%';
+    if(!reduced.matches&&!isQuick()){
+      const copy=q('.project-stage-copy',story.visual);
+      copy.getAnimations().forEach(a=>a.cancel());
+      copy.animate([{opacity:.48,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.2,.75,.2,1)'});
+    }
+  }
+  // Enable scene mode only after controls and source narratives are ready.
+  document.body.classList.add('cinematic-enhanced');
+  function pageMeasure(){document.documentElement.style.setProperty('--page-width',document.documentElement.clientWidth+'px')}pageMeasure();addEventListener('resize',pageMeasure,{passive:true});
+  if('IntersectionObserver'in window){const sceneObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');sceneObserver.unobserve(e.target)}}),{threshold:.14});qa('.wide-shot').forEach(e=>sceneObserver.observe(e));}
   function storyFrame(){
     scrollQueued=0;
-    if(isQuick())return;
-    const home=q('.hero-story').getBoundingClientRect(),p=panel.getBoundingClientRect(),small=innerWidth<=760;
+    if(isQuick()||reduced.matches||compact.matches)return;
+    const home=q('.hero-story').getBoundingClientRect(),p=panel.getBoundingClientRect();
+    const focus=Math.min(innerHeight*.53,p.top+panel.offsetHeight*.42);
     if(home.bottom>0&&home.top<innerHeight){
-      const focus=small?Math.min(innerHeight*.86,p.bottom+90):innerHeight*.57;
       let i=-1;for(let n=0;n<steps.length;n++){if(steps[n].getBoundingClientRect().top<=focus)i=n}
       if(i>=0){
         const r=steps[i].getBoundingClientRect(),fraction=Math.max(0,Math.min(1,(focus-r.top)/Math.max(r.height,1)));
         if(i!==seen){seen=i;select(i,{rotate:false})}
-        if(!drag&&!reduced.matches){phase=index*.93+fraction*.8;queuePaint()}
+        if(!drag){phase=index*.93+fraction*.8;queuePaint()}
         q('.orbit-progress span').style.width=((i+fraction)/steps.length*100)+'%';
       }else{seen=-1;q('.orbit-progress span').style.width='0%'}
     }
     for(const story of stories){
       const rect=story.article.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)continue;
-      const v=story.visual.getBoundingClientRect(),focus=small?Math.min(innerHeight*.88,v.bottom+90):innerHeight*.56;
+      const focus=innerHeight*.53;
       let n=0;for(let x=0;x<story.beats.length;x++)if(story.beats[x].getBoundingClientRect().top<=focus)n=x;
       const step=story.beats[n].getBoundingClientRect(),fraction=Math.max(0,Math.min(1,(focus-step.top)/Math.max(1,step.height)));
-      if(n!==story.seen){story.seen=n;story.indicator.textContent=String(n+1).padStart(2,'0')+' / 04';story.beats.forEach((b,i)=>b.classList.toggle('beat-active',i===n));const tab=story.tabs[Math.min(n,story.tabs.length-1)];if(tab&&!tab.classList.contains('active'))tab.click()}
+      if(n!==story.seen){story.seen=n;selectProjectBeat(story,n)}
       if(story.bar)story.bar.style.width=((n+fraction)/story.beats.length*100)+'%';
     }
   }

@@ -14,7 +14,7 @@ Open http://localhost:8765. No build, API keys, network packages, framework, or 
 
 Warm ivory, charcoal and terracotta in light mode; ink, warm-white and coral in dark mode. Bold system sans-serif display type, outlined hero lettering and monospace metadata; all local/system fonts. Appearance defaults to the operating-system setting and allows persistent System / Light / Dark choices. The portrait and project screenshots originate from the existing portfolio and public project documentation. Professional diagrams and demos are explicitly conceptual.
 
-The project reel uses native touch scrolling and CSS scroll snapping; mouse dragging works with pointer capture, movement feedback, and click suppression. Keyboard arrows/Home/End, labeled controls and direct project links provide alternate paths. Native dialog case studies restore focus and can be read instead as standalone indexable pages. The scroll-linked hero holds a canvas-projected globe in place as six engineering chapters pass it, changing the domain, accent, symbol, and orientation. Drag, tap, arrows, and direct choices also control the globe. Selected project stories pin actual product screenshots and update them with four narrative beats. Reduced-motion and Quick mode retain the information without pinning or decorative scroll motion. No continuous orbit animation loop, remote fonts, third-party analytics or artificial loading gate.
+The project reel uses native touch scrolling and CSS scroll snapping; mouse dragging works with pointer capture, movement feedback, and click suppression. Keyboard arrows/Home/End, labeled controls and direct project links provide alternate paths. Native dialog case studies restore focus and can be read instead as standalone indexable pages. The scroll-linked hero holds a canvas-projected globe in place as six engineering chapters pass it, changing the domain, accent, symbol, and orientation. Drag, tap, arrows, and direct choices also control the globe. Wide editorial photographs establish the context for each scroll scene; the six globe chapters change their photographic backdrop and accent. The three independent project stories move from an illustrative problem photograph to authentic product screenshots for build, challenge and outcome, with native scroll and direct chapter controls. Eight compressed local WebP scene images total approximately 532 KB on disk. The photographs are generated illustrations, not documentary photos of the employer or projects. Reduced-motion and Quick mode retain the information without pinning or decorative scroll motion. No continuous orbit animation loop, remote fonts, third-party analytics or artificial loading gate.
 
 ## Maintain
 
@@ -25,7 +25,7 @@ The project reel uses native touch scrolling and CSS scroll snapping; mouse drag
 - story-motion.js: scroll-driven globe, pointer and keyboard controls, adaptive sticky project narratives.
 - theme.js: pre-paint theme preference and synchronization.
 - resume.html / resume.js: role- and skill-tailored selectable PDFs; original public résumé is a fallback.
-- assets/: optimized WebP portrait and actual project screenshots.
+- assets/: optimized WebP portrait, actual project screenshots and illustrative scene photographs.
 - projects/: 12 independent and professional case stories with shareable URLs.
 - tests/browser_test.py: regression test suite; uses Python Playwright, Chromium and Poppler pdftotext.
 
