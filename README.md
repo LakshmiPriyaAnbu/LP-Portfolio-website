@@ -1,5 +1,9 @@
 # v2: Power on, the portfolio game
 
+**[Open this version in the browser](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-game/index.html)** | [Open the scroll storytelling version](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-scroll-storytelling/index.html) | [Current live site](https://lakshmipriyaanbu.github.io/LP-Portfolio-website/)
+
+GitHub Pages publishes only the `main` branch, so the first two links use raw.githack.com, a free preview service for public repositories. It can take a few minutes to show new changes.
+
 This branch replaces `index.html` with a 3D game: roll a brass marble across a circuit board and power on six parts to read about each project. A "Read as a page" button shows everything at once.
 
 - `index.html`: content, menus and the reading page
