@@ -10,6 +10,7 @@ Walk with LP through eight tiny levels: college, first job, iPhone apps, smart d
 - `game.js`: levels, dialogue, walking and camera, using Three.js
 - `cast.js`: LP and her friends, modelled in code
 - `mini-*`, `git-*`, `spend-*` (`.webp`): project screenshots, shown with sample data
+- `real.webp`: the cut-out photo LP holds up with "See the real me"
 - `resumes/`: seven one-page PDFs, one per role. Update a file and keep its name
 - `LICENSE`: all rights reserved. This is not open source
 - The game runs only on the owner's addresses. Elsewhere, only the reading page opens, with a link back here
