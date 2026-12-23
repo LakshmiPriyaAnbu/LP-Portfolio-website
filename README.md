@@ -6,6 +6,10 @@ This branch replaces `index.html` with a scroll-driven portfolio in mulberry, ja
 - `fonts.css`: embedded fonts
 - `k/`: frames of the key press
 - `p0`, `p1`, `p2`, `dev` (`.webp`): project and device pictures. Files ending in `z` are their depth maps
+- `resumes/`: seven one-page PDFs, one per role. Update a file and keep its name
+- `index.html` sets a content security policy that only allows files from this site
+
+Design, content and pictures © 2026 Lakshmi Priya A. All rights reserved.
 
 Run it with a local server, for example `python3 -m http.server`. The notes below describe the version on `main`.
 
