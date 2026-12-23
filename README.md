@@ -10,6 +10,7 @@ This branch replaces `index.html` with a scroll-driven portfolio in mulberry, ja
 - `fonts.css`: embedded fonts
 - `k/`: frames of the key press
 - `p0`, `p1`, `p2`, `dev` (`.webp`): project and device pictures. Files ending in `z` are their depth maps
+- The published code is compacted. The readable source is kept privately by the owner
 - `resumes/`: seven one-page PDFs, one per role. Update a file and keep its name
 - `index.html` sets a content security policy that only allows files from this site
 
