@@ -10,6 +10,7 @@ This branch replaces `index.html` with a 3D game: roll a brass marble across a c
 - `game.js`: the board, physics and camera, using Three.js from jsDelivr
 - `fonts.css`: embedded Orbitron and Chakra Petch fonts
 - `me.webp`, `t0` to `t2` (`.webp`): pictures on the displays
+- The published code is compacted. The readable source is kept privately by the owner
 - `resumes/`: seven one-page PDFs, one per role. Update a file and keep its name
 - `index.html` sets a content security policy that only allows files from this site
 

@@ -1,2 +1,1 @@
-/* Résumé picker: every résumé link opens it. Clicking outside or pressing Escape closes it. */
-{ const d=document.getElementById('resumes'); document.addEventListener('click',e=>{ const a=e.target.closest('[data-cv]'); if(a){ e.preventDefault(); e.stopImmediatePropagation(); d.showModal() } else if(e.target===d) d.close() },true) }
+{const e=document.getElementById("resumes");document.addEventListener("click",t=>{t.target.closest("[data-cv]")?(t.preventDefault(),t.stopImmediatePropagation(),e.showModal()):t.target===e&&e.close()},!0)}
