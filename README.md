@@ -6,6 +6,10 @@ This branch replaces `index.html` with a 3D game: roll a brass marble across a c
 - `game.js`: the board, physics and camera, using Three.js from jsDelivr
 - `fonts.css`: embedded Orbitron and Chakra Petch fonts
 - `me.webp`, `t0` to `t2` (`.webp`): pictures on the displays
+- `resumes/`: seven one-page PDFs, one per role. Update a file and keep its name
+- `index.html` sets a content security policy that only allows files from this site
+
+Design, content and pictures © 2026 Lakshmi Priya A. All rights reserved.
 
 Run it with a local server, for example `python3 -m http.server`. The notes below describe the version on `main`.
 

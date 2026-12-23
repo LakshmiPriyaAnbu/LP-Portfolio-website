@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-raO8+G/PJjOUmDNc6uRlYNN2LzuUoyK3KbLr01EyBjY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Power on, by Lakshmi Priya A</title>
 <meta name="description" content="Lakshmi Priya A is a software developer in Chennai. Roll a brass marble across her circuit board to power on her projects, or read everything as a page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <style>
 :root{--mul:#5e2a37;--jade:#1d5a51;--ink:#2e0e1c;--soft:#f8e9d6;--brass:linear-gradient(170deg,#f0cf97,#d0a261 45%,#b98645);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -25,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="Game board. Use the arrow keys to roll the marble, or the list of places below."></canvas>
+<main><canvas id="c" tabindex="0" aria-label="Game board. Use the arrow keys to roll the marble, or the list of places below."></canvas></main>
 
 <style>
 #hud{position:fixed;inset:0 0 auto;display:flex;gap:10px 22px;align-items:center;padding:14px clamp(14px,2.4vw,34px);background:linear-gradient(rgb(46 14 28/.78),transparent);padding-bottom:34px;pointer-events:none;transition:opacity .4s}
@@ -40,14 +42,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 #got{position:fixed;left:50%;top:24%;transform:translate(-50%,0);font:800 clamp(24px,3vw,44px)/1 Orbitron,sans-serif;color:#ffe2ae;opacity:0;pointer-events:none;text-shadow:0 2px 18px rgb(30 8 16/.8)}
 #got.go{animation:got 1.3s ease-out}@keyframes got{0%{opacity:0;translate:0 20px}20%{opacity:1;translate:0 0}75%{opacity:1}100%{opacity:0;translate:0 -24px}}
 .wait #hud,.wait #dock,.wait #tip{opacity:0;pointer-events:none;visibility:hidden}
-@media(max-width:720px){#hud{gap:4px 14px;flex-wrap:wrap;font-size:15px}#hud>b,#snd,#hud .g span+span{display:none}#hud .g{gap:12px}#dock{justify-content:start}#tip{bottom:84px;font-size:15px}}
+@media(max-width:720px){#hud{gap:4px 14px;flex-wrap:wrap;font-size:15px}#hud>b,#snd,#hud .g span+span{display:none}#hud{flex-wrap:nowrap;white-space:nowrap}#hud .g{gap:12px}#dock{justify-content:start}#tip{bottom:84px;font-size:15px}}
 </style>
 <header id="hud">
   <b>Lakshmi Priya A</b>
   <div class="g"><span><b id="n1">0</b> of 6 powered</span><span><b id="n2">0</b> of 14 skills</span></div>
   <button id="read" type="button">Read as a page</button>
   <button id="snd" type="button" aria-pressed="false">Sound off</button>
-  <a href="https://lakshmipriyaanbu.github.io/LP-Portfolio-website/uploads/LakshmiPriya_resume.pdf">Résumé</a>
+  <a href="#resumes" data-cv aria-haspopup="dialog">Résumé</a>
 </header>
 <div id="tip" role="status"></div><div id="got" aria-hidden="true"></div>
 <nav id="dock" aria-label="Places on the board"></nav>
@@ -62,8 +64,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:6px;background:none;border:1px solid rgb(248 233 214/.35)}#x::before,#x::after{content:"";position:absolute;left:10px;right:10px;top:17px;height:1.5px;background:currentColor;rotate:45deg}#x::after{rotate:-45deg}
 #panel details{border-top:1px solid rgb(248 233 214/.25)}#panel details:last-of-type{border-bottom:1px solid rgb(248 233 214/.25)}summary{cursor:pointer;padding:11px 0;font-weight:600}details .star{padding-bottom:14px}
 @media(max-width:720px),(max-aspect-ratio:1/1){#panel{left:10px;right:10px;width:auto;top:auto;bottom:80px;transform:none;max-height:47vh;padding:20px;translate:0 24px}#panel h2{font-size:21px}#intro{align-content:end;background:linear-gradient(0deg,rgb(46 14 28/.93) 40%,transparent 80%)}}
+@media(max-width:350px){#hud{font-size:14px;gap:10px;padding-inline:10px}}
+@media(max-height:480px){#panel{max-height:calc(100vh - 122px);top:calc(50% - 12px);padding:16px 18px}#panel h2{font-size:20px}#intro{gap:10px;align-content:center}#intro h1{font-size:34px}}
 </style>
-<div id="intro">
+<div id="intro" role="region" aria-label="Start">
   <h1>Power on</h1>
   <p class="r">Lakshmi Priya A, software developer in Chennai</p>
   <p>This is my portfolio as a game. Roll the brass marble across the board, switch on six parts and see what I've built.</p>
@@ -90,28 +94,33 @@ button{font:inherit;color:inherit;cursor:pointer}
   <section data-s="dev"><h2>Connected devices</h2><p>My work at Greater Goods: apps, firmware and voice screens for kettles, scales and health monitors. <a href="https://apps.apple.com/us/app/weight-gurus/id526207936">Weight Gurus is on the App Store</a>. The rest is internal.</p><div id="jobs"></div></section>
   <section data-s="more"><h2>Beyond engineering</h2><p>I also explore design, storytelling and search, so the things I build are clear and easy to find. I'm putting that into practice at Alderhue, which I'm building alongside my engineering work.</p>
     <dl class="star"><dt>Design</dt><dd>Interfaces and prototypes, planned before they're coded.</dd><dt>Search</dt><dd>Fast, well-structured websites people can find.</dd><dt>Marketing</dt><dd>Knowing who a page is for and what they need.</dd><dt>Writing</dt><dd>Website copy, technical docs and product stories.</dd></dl></section>
-  <section data-s="hello"><h2>Say hello</h2><p>I'm always open to talking about iOS, connected devices and full-stack software.</p><p><a href="mailto:lakshmipriya.anbu07@gmail.com">lakshmipriya.anbu07@gmail.com</a></p><div class="row"><button class="k" data-copy type="button">Copy email</button><a href="https://www.linkedin.com/in/lakshmi-priya-anbarasu-490463206">LinkedIn</a><a href="https://github.com/LakshmiPriyaAnbu">GitHub</a><a href="https://lakshmipriyaanbu.github.io/LP-Portfolio-website/uploads/LakshmiPriya_resume.pdf">Résumé</a></div></section>
+  <section data-s="hello"><h2>Say hello</h2><p>I'm always open to talking about iOS, connected devices and full-stack software.</p><p><a href="mailto:lakshmipriya.anbu07@gmail.com">lakshmipriya.anbu07@gmail.com</a></p><div class="row"><button class="k" data-copy type="button">Copy email</button><a href="https://www.linkedin.com/in/lakshmi-priya-anbarasu-490463206">LinkedIn</a><a href="https://github.com/LakshmiPriyaAnbu">GitHub</a><a href="#resumes" data-cv aria-haspopup="dialog">Résumé</a></div><p>© 2026 Lakshmi Priya A. All rights reserved.</p></section>
 </div></dialog>
 
-<script>
-/* Work at Greater Goods, written once and shown in both the game panel and the reading page. */
-document.getElementById('jobs').innerHTML=[
-['Weight Gurus (ME App)','A single health reading means little on its own.','Bluetooth pairing, live readings, trend charts and a dashboard of cards you can rearrange.','People can follow their health over time.','Swift, SwiftUI, UIKit, Core Data, BLE'],
-['Sage Kettle','Nobody wants to install an app to boil water.','An App Clip that opens from an NFC tag, plus the full iOS screens.','You reach the controls without a full install.','Swift, SwiftUI, App Clips, NFC'],
-['Sage Nutrition','Looking up food and typing in weights is slow.','Ingredient search, live weights from a Bluetooth scale, and the APIs behind them.','Weighing food and reading its nutrition happen in one place.','Swift, SwiftUI, BLE, REST APIs'],
-['Kettle on Alexa','With your hands full, a phone is the wrong remote.','Echo Show screens for temperature, presets and schedules.','You can control the kettle by voice or touch.','TypeScript, Alexa Skills Kit, APL'],
-['Device displays','A tiny screen has to explain readings clearly.','Reusable LVGL screens, and checks that catch invalid readings.','People see a clear message, not a confusing number.','C, ESP32, LVGL'],
-['Device test app','When a device won\'t connect, it\'s hard to tell which side failed.','A tool to find, connect, authenticate and read Bluetooth devices.','Engineers can check a device before release.','Swift, SwiftUI, Core Data, BLE'],
-['Mobile test automation','Repeating the same checks by hand on two platforms takes too long.','Automated tests for key flows on real iOS and Android devices.','The same checks run the same way every time.','TypeScript, Jest'],
-['Angular web app','Inconsistent screens are harder to use and maintain.','Responsive workflow screens and shared components.','Modules look and behave alike.','Angular, TypeScript']
-].map(j=>`<details><summary>${j[0]}</summary><dl class="star"><dt>Problem</dt><dd>${j[1]}</dd><dt>Built</dt><dd>${j[2]}</dd><dt>Result</dt><dd>${j[3]}</dd><dt>Made with</dt><dd>${j[4]}</dd></dl></details>`).join('');
-document.body.classList.add('wait');
-{ const page=document.getElementById('page'), show=()=>page.showModal();
-  document.getElementById('read').onclick=show; document.getElementById('read2').onclick=show; document.getElementById('back').onclick=()=>page.close();
-  document.addEventListener('click',async e=>{ const b=e.target.closest('[data-copy]'); if(!b) return; try{ await navigator.clipboard.writeText('lakshmipriya.anbu07@gmail.com'); b.textContent='Copied' }catch{ b.textContent='Select the address to copy it' } setTimeout(()=>b.textContent='Copy email',2000) });
-  /* If the 3D library cannot load, the reading page opens so nothing is lost. */
-  window.addEventListener('error',e=>{ if(!window.ready&&!page.open) show() },true); }
-</script>
+<style>
+#resumes{border:1px solid rgb(240 207 151/.45);border-radius:10px;padding:0;width:min(620px,94vw);max-height:90vh;background:#35101f;color:#f8e9d6;box-shadow:0 30px 90px rgb(15 3 8/.6)}
+#resumes::backdrop{background:rgb(30 8 17/.7)}#resumes>div{padding:clamp(20px,4vw,34px);display:grid;gap:16px}
+#resumes h2{font-size:clamp(23px,2.6vw,34px);padding-right:46px}#resumes ul{list-style:none;margin:0;padding:0}
+#resumes li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 16px;padding:12px 0;border-top:1px solid rgb(248 233 214/.25);text-decoration:none;align-items:center}
+#resumes li b{font-weight:600}#resumes li span{grid-row:2;opacity:.82;font-size:16px}#resumes li i{grid-area:1/2/3/3;font-style:normal;color:#ecc88f;font-weight:600}
+#resumes li a:hover b,#resumes li a:hover i{text-decoration:underline;text-underline-offset:.2em}#resumes :focus-visible{outline:2px solid #f0cf97;outline-offset:3px}
+#resumes form{position:absolute;right:16px;top:16px;margin:0}#resumes form button{width:44px;height:44px;border-radius:6px;background:none;border:1px solid rgb(248 233 214/.4);color:inherit;font:inherit;font-size:22px;line-height:1;cursor:pointer}
+</style>
+<dialog id="resumes" aria-labelledby="cvh"><div>
+  <form method="dialog"><button aria-label="Close">&times;</button></form>
+  <h2 id="cvh">Which role are you hiring for?</h2>
+  <p>Each résumé is one page, in PDF, with the most relevant work first.</p>
+  <ul>
+    <li><a href="resumes/Lakshmi_Priya_A_Software_Engineer.pdf" download><b>Software Engineer</b><span>iOS, web, backend and firmware</span><i>Download</i></a></li>
+    <li><a href="resumes/Lakshmi_Priya_A_iOS_Engineer.pdf" download><b>iOS Engineer</b><span>Swift, SwiftUI, Bluetooth, App Clips</span><i>Download</i></a></li>
+    <li><a href="resumes/Lakshmi_Priya_A_Full_Stack_Developer.pdf" download><b>Full-Stack Developer</b><span>Angular, Node.js, PostgreSQL</span><i>Download</i></a></li>
+    <li><a href="resumes/Lakshmi_Priya_A_Frontend_Developer.pdf" download><b>Frontend Developer</b><span>Angular, TypeScript, SwiftUI</span><i>Download</i></a></li>
+    <li><a href="resumes/Lakshmi_Priya_A_Backend_Developer.pdf" download><b>Backend Developer</b><span>Node.js, REST APIs, PostgreSQL</span><i>Download</i></a></li>
+    <li><a href="resumes/Lakshmi_Priya_A_Embedded_IoT_Engineer.pdf" download><b>Embedded and IoT Engineer</b><span>C, ESP32, LVGL, Bluetooth</span><i>Download</i></a></li>
+    <li><a href="resumes/Lakshmi_Priya_A_AI_Engineer.pdf" download><b>AI Engineer, junior</b><span>LLM APIs, Python, RAG in progress</span><i>Download</i></a></li>
+  </ul></div></dialog>
+<script src="picker.js"></script>
+<script src="page.js"></script>
 <script type="module" src="game.js"></script>
 </body>
 </html>

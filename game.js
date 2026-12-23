@@ -109,7 +109,7 @@ const P={x:0,z:7.4,vx:0,vz:0}, halo=glow(3.4,0,.035,7.4), lamp=new THREE.PointLi
 /* ---------- Input ---------- */
 const keys={}, MAP={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 let playing=false, path=null, stick=null, target=null, open=null, moved=false, t0=0, done=false;
-addEventListener('keydown',e=>{ if($('#page').open) return; if(e.key==='Escape') return shut(); if(!playing||e.target.closest('details,a')&&!e.code.startsWith('Arrow')) return; if(MAP[e.code]){ keys[MAP[e.code]]=1; path=null; e.preventDefault() } });
+addEventListener('keydown',e=>{ if($('#page').open||$('#resumes').open) return; if(e.key==='Escape') return shut(); if(!playing||e.target.closest('details,a')&&!e.code.startsWith('Arrow')) return; if(MAP[e.code]){ keys[MAP[e.code]]=1; path=null; e.preventDefault() } });
 addEventListener('keyup',e=>{ if(MAP[e.code]) keys[MAP[e.code]]=0 }); addEventListener('blur',()=>{ for(const k in keys) keys[k]=0 });
 const cv=$('#c'), ray=new THREE.Raycaster(), ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 cv.addEventListener('pointerdown',e=>{ if(!playing) return; try{ cv.setPointerCapture(e.pointerId) }catch{} stick={x:e.clientX,y:e.clientY,dx:0,dy:0,t:performance.now()} });
