@@ -5,7 +5,7 @@
  function apply(){
    const actual=pref==='system'?(media.matches?'dark':'light'):pref;
    root.dataset.theme=actual;root.style.colorScheme=actual;
-   const color=document.querySelector('meta[name="theme-color"]');if(color)color.content=actual==='dark'?'#121211':'#f3f1e9';
+   const color=document.querySelector('meta[name="theme-color"]');if(color)color.content=actual==='dark'?'#101528':'#f8faff';
    const toggle=document.querySelector('#theme-toggle');if(toggle){toggle.setAttribute('aria-label','Choose appearance ('+actual+' mode)');toggle.title='Appearance: '+actual+' mode'}
    document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===pref)));
  }

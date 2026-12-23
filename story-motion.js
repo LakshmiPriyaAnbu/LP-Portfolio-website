@@ -3,6 +3,7 @@
   const q=(s,el=document)=>el.querySelector(s), qa=(s,el=document)=>[...el.querySelectorAll(s)];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const compact=matchMedia('(max-height:590px), (max-width:340px) and (max-height:720px)');
+  const projectCompact=matchMedia('(max-width:900px) and (max-height:690px)');
   const isQuick=()=>document.body.classList.contains('index-mode');
   const panel=q('.orbit-explorer'); if(!panel)return;
   const surface=q('#orbit-surface'),canvas=q('#orb'),ctx=canvas.getContext('2d');
@@ -12,7 +13,7 @@
     title:q('h2',step).textContent,copy:q('p:not(.orbit-step-label)',step).textContent,
     key:step.id.replace('aspect-',''),tech:q('.aspect-tech',step).textContent,
     image:['scene-connected.webp','scene-git.webp','scene-embedded.webp','scene-quality.webp','scene-server.webp','scene-security.webp'][i],
-    color:['#ff805b','#8bb8ff','#99dabb','#ffd083','#b4b6ff','#79d8dc'][i],
+    color:['#8fa9ff','#77c9ff','#75e3d2','#ffd08b','#b5a5ff','#78e1ec'][i],
     symbol:['⌘','{ }','⌁','✓','✳','⟐'][i]
   }));
   const orbitImage=q('#orbit-image');
@@ -76,7 +77,16 @@
     visual.prepend(background);
     const credit=document.createElement('span');credit.className='scene-credit project-credit';credit.textContent='Illustrative scene';visual.append(credit);
     const story={article,visual,beats:qa('.project-beat',article),tabs:qa('.screen-tab',article),indicator:q('.scroll-case-step',article),bar:q('.project-scroll-progress i',article),chapters:qa('[data-chapter]',article),label:q('.scene-beat-label',article),title:q('.scene-beat-title',article),description:q('.scene-beat-description',article),seen:-1,current:0};
-    story.chapters.forEach((button,i)=>button.addEventListener('click',()=>selectProjectBeat(story,i,true)));
+    story.chapters.forEach((button,i)=>button.addEventListener('click',()=>{
+      selectProjectBeat(story,i,true);
+      if(!isQuick()&&!reduced.matches&&!compact.matches&&!projectCompact.matches){
+        // Align the native scroll position to the selected chapter, so a queued
+        // scroll event cannot immediately overwrite a deliberate tap.
+        story.seen=i;
+        const marker=story.beats[i].getBoundingClientRect();
+        window.scrollBy({top:marker.top-innerHeight*.53+Math.min(20,marker.height*.1),behavior:'instant'});
+      }
+    }));
     story.tabs.forEach(button=>button.addEventListener('click',()=>{if(story.current===0)visual.classList.remove('scene-problem')}));
     selectProjectBeat(story,0,false);
     return story;
@@ -117,6 +127,7 @@
         q('.orbit-progress span').style.width=((i+fraction)/steps.length*100)+'%';
       }else{seen=-1;q('.orbit-progress span').style.width='0%'}
     }
+    if(projectCompact.matches)return;
     for(const story of stories){
       const rect=story.article.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)continue;
       const focus=innerHeight*.53;

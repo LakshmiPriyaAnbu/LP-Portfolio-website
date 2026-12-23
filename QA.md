@@ -1,5 +1,12 @@
 # Portfolio v2 — verification
 
+## Executed in the premium editorial revision
+
+- Removed the redundant visible Story mode control; optional reading layout is inside the appearance menu. Mobile navigation uses an icon with accessible open/close labels.
+- GitQuest screenshot is now displayed without artificial chrome or letterboxing; browser inspection at 1348px content width showed 862 × 539px image (native 8:5 ratio). Full-size link tracks the selected screenshot. Direct chapter selection and native scrolling checked.
+- On 390px and 320px nominal phone frames, GitQuest and SpendWise challenge stages retained all content without clipping. Tablet challenge layout confirmed no stage overflow. All nine tested document widths (320–1920px nominal) were within 1px of the available width after fonts loaded.
+- Changed visual tokens to cool white/cobalt and midnight navy/periwinkle; project accent colours coordinated with photography. Added 76 KB of local WOFF font files and licenses. Physical devices, other browsers and measured performance remain unverified.
+
 ## Executed in the photo-led revision
 
 - Eight local WebP scene photographs, approximately 532 KB total on disk; actual screenshots retained. Hero, globe, project stages and transition photographs use full-width imagery.
