@@ -88,7 +88,7 @@ function pixel(){ const t=JUMPS[6].t-y; if(t>H) return; const p=still?1:cl(-t/(p
   gl.viewport(0,0,w,h); gl.uniform2f(U.R,w,h); gl.uniform2f(U.S,mix(w/2,fc[0]*z1,e),mix(h/2,fc[1]*z1,e)); gl.uniform2f(U.F,...fc); gl.uniform2f(U.G,cols,rn); gl.uniform1f(U.Z,z); gl.uniform1f(U.A,k); gl.uniform1f(U.M,ss(e/.06)); gl.uniform2f(U.C,p>.8?lx*k:-1e5,ly*k); gl.drawArrays(gl.TRIANGLES,0,3) }
 
 const place=()=>{ for(const j of JUMPS) j.t=off(j.b); for(const a of navs) a.y=off(a.t); dirty=true };
-const me=$('#me'), meI=$('#me img'), head=$('header'), navs=$$('header a[href^="#"]:not(.n)').map(a=>(a.t=a.hash==='#contact'?$('#px'):$(a.hash),a)); let py=0, last='';
+const me=$('#me'), meI=$('#me img'), head=$('header'), navs=$$('header a[href^="#"]:not(.n):not([data-cv])').map(a=>(a.t=a.hash==='#contact'?$('#px'):$(a.hash),a)); let py=0, last='';
 function size(){ W=document.documentElement.clientWidth; H=innerHeight; D=Math.min(devicePixelRatio||1,2); tall=W<=760||W<=H; film.width=W*D; film.height=H*D; g.fillStyle='#8a4450'; g.fillRect(0,0,film.width,film.height); const k=Math.min(D,1.5); lcd.width=W*k; lcd.height=H*k;
   wipe.width=W*D; wipe.height=H*D; place(); letters(); dirty=true }
 function tick(){ y=scrollY; mx=mix(mx,still?0:tx,.07); my=mix(my,still?0:ty,.07); const k=[y,mx.toFixed(3),my.toFixed(3),lx,ly].join();

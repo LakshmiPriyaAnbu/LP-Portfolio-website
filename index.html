@@ -110,8 +110,8 @@ header.bar :focus-visible{outline-color:var(--soft)}
 }
 /* Short screens: projects scroll as normal pages, so no line is ever cut off. */
 @media(max-height:620px){.hold{height:auto}.p{position:relative;height:auto;min-height:100vh;min-height:100svh;padding-top:84px;padding-bottom:28px}.p div.t{gap:.6em}.p h3{font-size:clamp(26px,3.4vw,40px)}.p .star{gap:.3em .7em}
-  #parts{top:66px}#parts h2{font-size:22px;margin-bottom:.25em}#parts li{padding:.1em 0;font-size:16px}#hero{top:64px}#hero p{margin:.3em 0 .7em}#hero h1{font-size:min(6vw,40px)}#hero .role{margin-top:.6em;font-size:18px}}
-@media(max-height:620px) and (max-width:760px){.p .depth{inset:0 0 auto;height:44vh}.p{padding-top:36vh}.p::before{background:linear-gradient(transparent 20vh,var(--sage) 38vh)!important}#parts{top:auto}#hero h1{font-size:12vw}}
+  #parts{top:66px;width:52vw}.p div.t,.p.r div.t{width:44vw}#parts h2{font-size:22px;margin-bottom:.25em}#parts li{padding:.1em 0;font-size:16px}#hero{top:64px}#hero p{margin:.3em 0 .7em}#hero h1{font-size:min(6vw,40px)}#hero .role{margin-top:.6em;font-size:18px}}
+@media(max-height:620px) and (max-width:760px){.p div.t,.p.r div.t{width:100%}#parts{width:auto}.p .depth{inset:0 0 auto;height:44vh}.p{padding-top:36vh}.p::before{background:linear-gradient(transparent 20vh,var(--sage) 38vh)!important}#parts{top:auto}#hero h1{font-size:12vw}}
 </style>
 <section id="work" aria-labelledby="wh">
   <h2 class="sr" id="wh">Work</h2>

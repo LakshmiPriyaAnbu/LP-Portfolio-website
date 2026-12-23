@@ -1,5 +1,9 @@
 # v2: scroll storytelling
 
+**[Open this version in the browser](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-scroll-storytelling/index.html)** | [Open the game version](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-game/index.html) | [Current live site](https://lakshmipriyaanbu.github.io/LP-Portfolio-website/)
+
+GitHub Pages publishes only the `main` branch, so the first two links use raw.githack.com, a free preview service for public repositories. It can take a few minutes to show new changes.
+
 This branch replaces `index.html` with a scroll-driven portfolio in mulberry, jade and champagne. Plain HTML, CSS and JavaScript, no build step.
 
 - `index.html`: all content, styles and script
