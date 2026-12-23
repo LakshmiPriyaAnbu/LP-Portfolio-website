@@ -47,3 +47,11 @@
 The browser installed in the local shell is unavailable; the provided automated Playwright test suite could not be executed end-to-end in that environment. Browser interaction checks above used the available cloud Chromium preview. Mobile layouts were tested using iframe viewport widths and mouse interactions, not physical touch hardware or native Safari/Firefox. The reel uses native touch scrolling and CSS snap. The globe reserves horizontal drags while permitting vertical page scroll. Test actual phone swipes, cross-browser behavior, reduced motion, assistive technology and measured Lighthouse performance before production release. No claim is made of a guaranteed WCAG compliance score, Lighthouse score, or real-user Core Web Vitals.
 
 External demos are linked from project repositories; their current uptime is not assumed. The previous GitHub Pages production branch is untouched.
+
+## Recruiter-first responsive revision
+
+- Default project stages use a short, always-visible Problem / Solution / Impact overview, and each detailed chapter is selectable without scrolling. Retained the swipe/drag gallery with 470px maximum cards and clear project descriptions. Work navigation goes straight to that gallery.
+- Cinematic scroll tour is opt-in on sufficiently wide/tall, motion-permitted viewports. The default keeps brief scroll-linked globe exploration on compatible screens, and all globe, chapter and gallery controls remain usable in static layouts.
+- Managed Chromium desktop (1363 × 936): default page 13,887px vs tour 21,288px, about 35% shorter; compact stages measured 546px each. Gallery cards 470 × 294px images. Next-arrow navigation, GitQuest dialog, manual chapter/screenshot and tour toggling verified.
+- Static HTML and case data checks and JavaScript syntax passed. Local Chromium executable unavailable; physical devices and full cross-browser suite not yet verified.
+- Responsive Chromium frames at nominal widths 320, 390, 768, 1024, 1440 and 1920px: document width matched available viewport (no horizontal overflow). 390px frame: 296px gallery card, 755px GitQuest stage; AI globe selection and manual GitQuest chapter selection restored the matching screenshot, then overview.

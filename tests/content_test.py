@@ -18,4 +18,6 @@ for key,record in records.items():
         article=re.search(rf'data-story="{key}"[^>]*>(.*?)</article>',homepage,re.S)[1]
         assert article.count('class="project-beat"')==4,key
         assert article.count('class="project-points"')==4,key
+        assert article.count('class="scene-overview"')==1,key
+        assert 'data-overview' in article,key
 print("PASS: 12 problem/solution/impact case studies; homepage and standalone chapter structures agree")

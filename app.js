@@ -6,12 +6,33 @@ const sections=$$('.chapter'), reveals=$$('.reveal');
 document.documentElement.classList.add('motion-ready');
 const show=e=>e.classList.add('revealed');
 if('IntersectionObserver' in window&&!reduced){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){show(entry.target);observer.unobserve(entry.target)}})},{threshold:.02,rootMargin:'0px 0px 70px 0px'});reveals.forEach(el=>observer.observe(el));}else reveals.forEach(show);
-const mode=$('#mode');mode.addEventListener('click',()=>{indexMode=!indexMode;document.body.classList.toggle('index-mode',indexMode);mode.setAttribute('aria-pressed',String(indexMode));if(indexMode)reveals.forEach(show);drawScroll()});
+// The readable overview is the default. Long pinned scenes are an enhancement,
+ // available only when the viewport has enough room and motion is permitted.
+const mode=$('#mode'),tourToggle=$('#tour-toggle');
+const tourAvailable=matchMedia('(min-width:901px) and (min-height:721px) and (prefers-reduced-motion:no-preference)');
+let tourRequested=false;
+function syncTour(jump=false){
+ const active=tourAvailable.matches&&tourRequested;
+ const changed=document.body.classList.contains('tour-mode')!==active;
+ document.body.classList.toggle('tour-mode',active);
+ document.body.classList.toggle('compact-mode',!active);
+ document.body.classList.toggle('pin-orbit',tourAvailable.matches);
+ mode.hidden=!tourAvailable.matches;tourToggle.hidden=!tourAvailable.matches;
+ $('.appearance-divider').hidden=!tourAvailable.matches;
+ mode.setAttribute('aria-pressed',String(active));tourToggle.setAttribute('aria-pressed',String(active));
+ tourToggle.textContent=active?'Return to overview':'Cinematic tour';
+ if(changed){dispatchEvent(new Event('portfolio-layout-change'));sizeReel();updateReel()}
+ if(jump)$('#builds').scrollIntoView({behavior:'instant',block:'start'});
+ drawScroll();
+}
+function toggleTour(jump=false){tourRequested=!document.body.classList.contains('tour-mode');syncTour(jump)}
+mode.addEventListener('click',()=>toggleTour());tourToggle.addEventListener('click',()=>toggleTour(true));
+tourAvailable.addEventListener('change',()=>{if(!tourAvailable.matches)tourRequested=false;syncTour()});
 const menu=$('.menu-toggle');menu.addEventListener('click',()=>{const open=$('.topbar nav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
 $$('.topbar a').forEach(a=>a.addEventListener('click',()=>{$('.topbar nav').classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.topbar nav').classList.contains('open')){$('.topbar nav').classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');menu.focus()}});
 const progress=$('.progress i'), timeline=$('.timeline'), timeFill=$('.timeline-fill'), navLinks=$$('.chapter-nav a,.topbar nav a');let scrollQueued=false;
-function drawScroll(){const st=scrollY,h=document.documentElement.scrollHeight-innerHeight;let current=sections[0];for(const s of sections){if(s.getBoundingClientRect().top<innerHeight*.45)current=s;}const rect=timeline.getBoundingClientRect();progress.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,st/h)):0)+')';if(current.id!==activeId){activeId=current.id;navLinks.forEach(a=>{a.classList.toggle('active',a.hash==='#'+activeId);if(a.hash==='#'+activeId)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}timeFill.style.height=(Math.min(1,Math.max(0,(innerHeight*.65-rect.top)/Math.max(1,rect.height)))*100)+'%';scrollQueued=false;}
+function drawScroll(){const st=scrollY,h=document.documentElement.scrollHeight-innerHeight;let current=sections[0];for(const s of sections){if(s.getBoundingClientRect().top<innerHeight*.45)current=s;}const rect=timeline.getBoundingClientRect();progress.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,st/h)):0)+')';if(current.id!==activeId){activeId=current.id;navLinks.forEach(a=>{a.classList.toggle('active',(a.hash==='#'+activeId||(activeId==='work'&&a.hash==='#project-gallery')));if((a.hash==='#'+activeId||(activeId==='work'&&a.hash==='#project-gallery')))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}timeFill.style.height=(Math.min(1,Math.max(0,(innerHeight*.65-rect.top)/Math.max(1,rect.height)))*100)+'%';scrollQueued=false;}
 addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(drawScroll)}},{passive:true});addEventListener('resize',drawScroll,{passive:true});drawScroll();
 // Native touch scrolling + scroll snap, JS mouse dragging. No continuous animation loop.
 const viewport=$('.reel-viewport'), frames=$$('.reel-card'), selectors=$$('[data-slide]');let reelIndex=0,drag=null,suppressClick=false,scrollTick=0;
@@ -28,7 +49,7 @@ viewport.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)retu
 function finishDrag(e,cancel=false){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;viewport.classList.remove('dragging');if(d.moved){suppressClick=true;const dx=e.clientX-d.x;goSlide(cancel?d.index:Math.abs(dx)>35?d.index+(dx<0?1:-1):d.index);if(viewport.hasPointerCapture(e.pointerId))viewport.releasePointerCapture(e.pointerId)}}
 viewport.addEventListener('pointerup',e=>finishDrag(e));viewport.addEventListener('pointercancel',e=>finishDrag(e,true));viewport.addEventListener('lostpointercapture',e=>finishDrag(e,true));viewport.addEventListener('pointerleave',e=>{if(drag&&!drag.moved)drag=null});
 viewport.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();suppressClick=false;return}const a=e.target.closest('[data-reel-case]');if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openStory(a.dataset.reelCase,a)}},true);
-addEventListener('resize',()=>{sizeReel();goSlide(reelIndex,true);updateReel()},{passive:true});updateReel();
+addEventListener('resize',()=>{sizeReel();goSlide(reelIndex,true);updateReel()},{passive:true});updateReel();syncTour();
 // Motion only when useful, and never on touch.
 if(fine&&!reduced)$$('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{if(indexMode)return;const r=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.055)+'px,'+((e.clientY-r.top-r.height/2)*.065)+'px)'},{passive:true});el.addEventListener('pointerleave',()=>el.style.transform='')});
 const skillData={mobile:{title:'Mobile experiences',symbol:'⌘',nodes:['Swift','SwiftUI','BLE','Android'],status:'PROFESSIONAL EXPERIENCE',copy:'I build iPhone experiences that connect to smart devices, display useful information and help people complete everyday tasks.'},web:{title:'Web apps and backend services',symbol:'{ }',nodes:['Angular','TypeScript','Node.js','PostgreSQL'],status:'TECHNICAL TOOLKIT',copy:'I work on both the screens people see and the services behind them, from web interfaces to databases.'},embedded:{title:'Hardware meets software',symbol:'⌁',nodes:['ESP32','LVGL','MQTT','BLE'],status:'ENGINEERING EXPERIENCE',copy:'I work with the software inside physical devices, helping their displays, sensors and connected applications communicate.'},quality:{title:'Reliable by design',symbol:'✓',nodes:['Jest','E2E','iOS','Android'],status:'PROFESSIONAL EXPERIENCE',copy:'I write repeatable checks, investigate problems and verify that app features work on real iPhone and Android devices.'},ai:{title:'Intelligent systems',symbol:'✳',nodes:['GenAI','RAG / MCP','Agentic AI','AI automation'],status:'CONTINUOUS DEVELOPMENT',copy:'I am learning to build AI systems that can find information, use tools and complete useful tasks with appropriate human oversight.'},security:{title:'Protecting software and data',symbol:'⟐',nodes:['Cybersecurity','Ethical hacking','Access control','Secure design'],status:'CONTINUOUS DEVELOPMENT · AUTHORIZED PRACTICE',copy:'I am studying how to find and fix weaknesses responsibly, protect information, and design secure applications through authorized practice.'}};

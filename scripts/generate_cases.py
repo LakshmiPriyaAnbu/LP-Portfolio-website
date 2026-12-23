@@ -22,8 +22,13 @@ def sync_homepage():
                 for i,s in enumerate(steps))+'</div>'
             article=re.sub(r'<div class="project-beats">.*?</section></div>',lambda _:beats,article,flags=re.S)
             article=re.sub(r'(<div class="build-copy">.*?</h3>)<p>.*?</p><div class="tags">.*?</div>',lambda x:x[1]+'<p>'+esc(data['summary'])+'</p><div class="tags">'+''.join(f'<span>{esc(t)}</span>' for t in data['stack'])+'</div>',article,flags=re.S)
-            article=re.sub(r'(<div class="scene-chapters"[^>]*>).*?(</div>)',lambda x:x[1]+''.join(f'<button type="button" data-chapter="{i}" aria-pressed="{str(i==0).lower()}">{esc(s["stage"])}</button>' for i,s in enumerate(steps))+x[2],article,flags=re.S)
+            article=re.sub(r'(<div class="scene-chapters"[^>]*>).*?(</div>)',lambda x:x[1]+'<button type="button" data-overview aria-pressed="true">Overview</button>'+''.join(f'<button type="button" data-chapter="{i}" aria-pressed="false">{esc(s["stage"])}</button>' for i,s in enumerate(steps))+x[2],article,flags=re.S)
             article=article.replace('<p class="scene-beat-description"></p>','<ul class="scene-beat-description scene-points"></ul>')
+            overview='<dl class="scene-overview">'+''.join(
+                f'<div><dt>{esc(steps[i]["stage"])}</dt><dd>{esc(" ".join(steps[i]["bullets"][:1 if i!=1 else 2]))}</dd></div>'
+                for i in (0,1,3))+'<div class="overview-stack"><dt>Built with</dt><dd>'+esc(' · '.join(data['stack'][:5]))+'</dd></div></dl>'
+            article=re.sub(r'<dl class="scene-overview">.*?</dl>','',article,flags=re.S)
+            article=article.replace('<ul class="scene-beat-description scene-points"></ul>','<ul class="scene-beat-description scene-points"></ul>'+overview)
             return m[1]+article+m[3]
         body,n=re.subn(pattern,replace,body,flags=re.S)
         assert n==1,key

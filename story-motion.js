@@ -5,6 +5,9 @@
   const compact=matchMedia('(max-height:590px), (max-width:340px) and (max-height:720px)');
   const projectCompact=matchMedia('(max-width:900px) and (max-height:690px)');
   const isQuick=()=>document.body.classList.contains('index-mode');
+  const isTour=()=>document.body.classList.contains('tour-mode');
+  const pinOrbit=()=>document.body.classList.contains('pin-orbit');
+  const focusLine=()=>q('.topbar').getBoundingClientRect().bottom+4;
   const panel=q('.orbit-explorer'); if(!panel)return;
   const surface=q('#orbit-surface'),canvas=q('#orb'),ctx=canvas.getContext('2d');
   const buttons=qa('[data-orbit]'),steps=qa('[data-orbit-step]');
@@ -76,24 +79,34 @@
     const img=document.createElement('img');img.src='assets/'+storyImage[key];img.alt='';img.loading='lazy';img.decoding='async';img.width=1600;img.height=900;background.append(img);
     visual.prepend(background);
     const credit=document.createElement('span');credit.className='scene-credit project-credit';credit.textContent='Illustrative scene';visual.append(credit);
-    const story={article,visual,beats:qa('.project-beat',article),tabs:qa('.screen-tab',article),indicator:q('.scroll-case-step',article),bar:q('.project-scroll-progress i',article),chapters:qa('[data-chapter]',article),label:q('.scene-beat-label',article),title:q('.scene-beat-title',article),description:q('.scene-beat-description',article),seen:-1,current:0};
+    const story={article,visual,beats:qa('.project-beat',article),tabs:qa('.screen-tab',article),indicator:q('.scroll-case-step',article),bar:q('.project-scroll-progress i',article),chapters:qa('[data-chapter]',article),overview:q('[data-overview]',article),label:q('.scene-beat-label',article),title:q('.scene-beat-title',article),description:q('.scene-beat-description',article),seen:-1,current:0};
     story.chapters.forEach((button,i)=>button.addEventListener('click',()=>{
       selectProjectBeat(story,i,true);
-      if(!isQuick()&&!reduced.matches&&!compact.matches&&!projectCompact.matches){
+      if(isTour()&&!reduced.matches){
         // Align the native scroll position to the selected chapter, so a queued
         // scroll event cannot immediately overwrite a deliberate tap.
         story.seen=i;
         const marker=story.beats[i].getBoundingClientRect();
-        window.scrollBy({top:marker.top-innerHeight*.53+Math.min(20,marker.height*.1),behavior:'instant'});
+        window.scrollBy({top:marker.top-focusLine()+Math.min(20,marker.height*.1),behavior:'instant'});
       }
     }));
     story.tabs.forEach(button=>button.addEventListener('click',()=>{if(story.current===0)visual.classList.remove('scene-problem')}));
-    selectProjectBeat(story,0,false);
+    story.overview.addEventListener('click',()=>showOverview(story));
+    showOverview(story);
     return story;
   });
+  function showOverview(story){
+    story.current=-1;
+    story.visual.classList.add('scene-overview-active');
+    story.visual.classList.remove('scene-problem');
+    story.overview.setAttribute('aria-pressed','true');
+    story.chapters.forEach(b=>b.setAttribute('aria-pressed','false'));
+  }
   function selectProjectBeat(story,n,manual=false){
     const beat=story.beats[n];if(!beat)return;
     story.current=n;
+    story.visual.classList.remove('scene-overview-active');
+    story.overview.setAttribute('aria-pressed','false');
     story.indicator.textContent=String(n+1).padStart(2,'0')+' / 04';
     story.beats.forEach((b,i)=>b.classList.toggle('beat-active',i===n));
     story.chapters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
@@ -101,7 +114,7 @@
     story.title.textContent=q('h4',beat).textContent;
     story.description.replaceChildren(...qa('.project-points li',beat).map(li=>li.cloneNode(true)));
     const tab=story.tabs[Math.min(Math.max(0,n-1),story.tabs.length-1)];if(tab&&!tab.classList.contains('active'))tab.click();
-    story.visual.classList.toggle('scene-problem',n===0);
+    story.visual.classList.toggle('scene-problem',n===0&&isTour());
     if(manual&&story.bar)story.bar.style.width=((n+1)/story.beats.length*100)+'%';
     if(!reduced.matches&&!isQuick()){
       const copy=q('.project-stage-copy',story.visual);
@@ -112,12 +125,13 @@
   // Enable scene mode only after controls and source narratives are ready.
   document.body.classList.add('cinematic-enhanced');
   function pageMeasure(){document.documentElement.style.setProperty('--page-width',document.documentElement.clientWidth+'px')}pageMeasure();addEventListener('resize',pageMeasure,{passive:true});
-  if('IntersectionObserver'in window){const sceneObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');sceneObserver.unobserve(e.target)}}),{threshold:.14});qa('.wide-shot').forEach(e=>sceneObserver.observe(e));}
+  if('IntersectionObserver'in window){const sceneObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');sceneObserver.unobserve(e.target)}}),{threshold:.14});qa('.wide-shot,.build-visual').forEach(e=>sceneObserver.observe(e));}
   function storyFrame(){
     scrollQueued=0;
-    if(isQuick()||reduced.matches||compact.matches)return;
+    q('.orbit-hint').textContent=pinOrbit()&&!reduced.matches?'Scroll · Swipe · Drag · Tap':'Swipe · Drag · Tap';
+    if(!pinOrbit()||reduced.matches)return;
     const home=q('.hero-story').getBoundingClientRect(),p=panel.getBoundingClientRect();
-    const focus=Math.min(innerHeight*.53,p.top+panel.offsetHeight*.42);
+    const focus=focusLine();
     if(home.bottom>0&&home.top<innerHeight){
       let i=-1;for(let n=0;n<steps.length;n++){if(steps[n].getBoundingClientRect().top<=focus)i=n}
       if(i>=0){
@@ -127,10 +141,10 @@
         q('.orbit-progress span').style.width=((i+fraction)/steps.length*100)+'%';
       }else{seen=-1;q('.orbit-progress span').style.width='0%'}
     }
-    if(projectCompact.matches)return;
+    if(!isTour())return;
     for(const story of stories){
       const rect=story.article.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)continue;
-      const focus=innerHeight*.53;
+      const focus=focusLine();
       let n=0;for(let x=0;x<story.beats.length;x++)if(story.beats[x].getBoundingClientRect().top<=focus)n=x;
       const step=story.beats[n].getBoundingClientRect(),fraction=Math.max(0,Math.min(1,(focus-step.top)/Math.max(1,step.height)));
       if(n!==story.seen){story.seen=n;selectProjectBeat(story,n)}
@@ -139,7 +153,7 @@
   }
   function queueScroll(){if(!scrollQueued)scrollQueued=requestAnimationFrame(storyFrame)}
   addEventListener('scroll',queueScroll,{passive:true});addEventListener('resize',queueScroll,{passive:true});
-  q('#mode').addEventListener('click',()=>{if(!isQuick()){seen=-1;stories.forEach(s=>s.seen=-1);queueScroll()}else queuePaint()});
+  addEventListener('portfolio-layout-change',()=>{seen=-1;stories.forEach(s=>{s.seen=-1;if(isTour())selectProjectBeat(s,0);else showOverview(s)});queueScroll()});
   if(reduced.addEventListener)reduced.addEventListener('change',queueScroll);
   queueScroll();
 })();
