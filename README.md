@@ -1,69 +1,32 @@
-# Lakshmi Priya A — Portfolio Website
+# LP's Path: a story game portfolio
 
-A single-page, responsive developer portfolio with light/dark theme support.
-Built with plain HTML, CSS, and vanilla JavaScript — no framework, no build step.
+**[Play it: lakshmipriyaanbu.github.io/LP-Portfolio-website](https://lakshmipriyaanbu.github.io/LP-Portfolio-website/)**
 
-**Live site:** https://lakshmipriyaanbu.github.io/LP-Portfolio-website/
-**Repository:** https://github.com/LakshmiPriyaAnbu/LP-Portfolio-website
+I'm Lakshmi Priya A, a software developer in Chennai. You can call me LP. Walk with me through eight tiny levels: college, first job, iPhone apps, smart devices, three projects and the things I like.
 
----
+![LP waving beside a giant light bulb](share.jpg)
 
-## Project structure
+- Every level can be skipped or played again
+- "Read as a page" shows everything at once
+- "Résumé" offers a one-page PDF for each role
+- "See the real me" makes LP hold up my photo
 
-| Path | Description |
-|---|---|
-| `index.html` | Page markup and page-specific styles |
-| `portfolio/pro.css` | Design system — color tokens, light/dark themes, shared components |
-| `portfolio/theme.js` | Light/dark theme toggle (persisted via `localStorage`) |
-| `photo.jpg` | Hero portrait |
-| `uploads/` | Résumé PDF and project screenshots referenced from `index.html` |
+## Files
 
-Fonts (Open Sans and JetBrains Mono) load from Google Fonts and fall back to system fonts when offline.
+- `index.html`: the words, menus and reading page
+- `game.js`: levels, dialogue, walking and camera, using Three.js
+- `cast.js`: LP and her friends, modelled in code
+- `mini-*`, `git-*`, `spend-*` (`.webp`): project screenshots, shown with sample data
+- `real.webp`: the cut-out photo. `share.jpg`: the picture shown when the link is shared
+- `resumes/`: seven PDFs, one per role. Update a file and keep its name
+- `vendor/`: Three.js (MIT licence)
 
----
+The published code is compacted. It runs only on the owner's addresses.
 
-## Local development
+## Other versions
 
-1. Clone the repository and open the folder in VS Code.
-2. Install the **Live Server** extension.
-3. Right-click `index.html` and select **Open with Live Server**.
+- `v2-claude-game`: the marble game
+- `v2-claude-scroll-storytelling`: the scroll storytelling version
+- `main-old-portfolio`: the portfolio that was here before
 
-Alternatively, open `index.html` directly in a browser — auto-reload on save will not be available.
-
----
-
-## Editing
-
-**Content** — Edit the markup directly in `index.html`. Sections are identified by id: `#about`, `#work`, `#builds`, `#experience`, `#stack`, `#versatility`, `#contact`.
-
-**Links** — Update in `index.html`:
-- Contact email: `lakshmipriya.anbu07@gmail.com`
-- GitHub and LinkedIn URLs
-- Résumé: `uploads/LakshmiPriya_resume.pdf`
-
-**Photo** — Replace `photo.jpg` with a new image of the same name (portrait, ~4:5 ratio recommended).
-
-**Theme** — Color tokens are defined at the top of `portfolio/pro.css`:
-- `:root { … }` — light theme
-- `[data-theme="dark"] { … }` — dark theme
-
-Update `--accent`, `--bg`, `--text`, `--text-2`, `--border`, and `--panel` to adjust the palette.
-
-**Navigation** — Nav links use `href="#section-id"` for smooth-scroll. To route "Let's talk" to email instead, change its `href` to `mailto:lakshmipriya.anbu07@gmail.com`.
-
----
-
-## Deployment
-
-Hosted via GitHub Pages, configured to deploy from `main` / `/ (root)`. To publish changes:
-
-```bash
-git add .
-git commit -m "Update portfolio"
-git push
-```
-
-The site is available at:
-**https://lakshmipriyaanbu.github.io/LP-Portfolio-website/**
-
-Alternative hosts (e.g. Netlify, Vercel) can be used if a custom domain is needed.
+© 2026 Lakshmi Priya A. All rights reserved. See `LICENSE`.

@@ -1,0 +1,1 @@
+{const e=document.getElementById("resumes");document.addEventListener("click",t=>{t.target.closest("[data-cv]")?(t.preventDefault(),t.stopImmediatePropagation(),e.showModal()):t.target===e&&e.close()},!0)}
