@@ -1,5 +1,13 @@
 # Portfolio v2 — verification
 
+## Project copy refresh
+
+- Replaced long bug-centered narratives with concise, practical problem, solution and impact content. The three independent scroll stories retain four chapters, splitting the solution into build and real-world workflow; professional cases use three.
+- Case data, homepage scenes, dialog and standalone HTML share one canonical source. Updated browser regression expectations for dynamic chapter counts.
+- SEO metadata and professional experience copy shortened; role-focused résumé project descriptions aligned with the new narratives. No invented outcomes or experience claims added.
+- Cloud Chromium verified GitQuest chapter 03/04, matching screenshot and two list items; independent dialog changed to the four new chapter labels; Firmware project selector and three-stage dialog updated correctly. At 390px and 320px nominal frame widths, GitQuest and SpendWise chapter 3 had zero vertical stage overflow.
+- Static checks passed for 14 HTML pages, JavaScript syntax, 12 case records and seven résumé PDF generation presets. Actual physical-device and cross-browser checks are still pending.
+
 ## Executed in the premium editorial revision
 
 - Removed the redundant visible Story mode control; optional reading layout is inside the appearance menu. Mobile navigation uses an icon with accessible open/close labels.

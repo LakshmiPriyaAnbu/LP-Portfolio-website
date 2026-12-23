@@ -604,3 +604,30 @@ body{letter-spacing:-.012em}
  .cinematic-enhanced:not(.index-mode) .scroll-story .build-visual:not(.scene-problem) .project-scroll-progress{position:absolute;bottom:16px;left:var(--gut);right:var(--gut);height:2px}
  .scroll-story .build-visual:not(.scene-problem) .project-stage-copy{align-self:center}
 }
+
+/* Scannable problem / solution / impact narratives; same cinematic layout. */
+.scene-points,.project-points,.case-points{padding-left:1.1em;margin:0;list-style:disc}
+.scene-points li,.project-points li,.case-points li{padding-left:.15em;margin:.25em 0;line-height:1.45}
+.scene-points li::marker{color:var(--project-accent,#a9baff)}
+.project-points,.case-points{color:var(--muted);font-size:16px}
+.case-points li::marker,.project-points li::marker{color:var(--accent)}
+.scene-chapters{column-gap:clamp(8px,.8vw,15px)}
+.scene-chapters button{font-size:13px}
+.story-step{background:transparent;border-bottom:2px solid transparent;color:var(--muted);font-weight:600}
+.story-step.active{background:transparent;border-bottom-color:var(--accent);color:var(--ink)}
+.case-contribution h5{margin-top:14px;color:var(--ink)}
+.case-contribution ul{margin:5px 0 15px;line-height:1.5;font-size:15px}
+.case-contribution li{margin:3px 0}
+.case-page .case-chapter .case-points{margin-top:12px}
+.case-page .case-chapter h2{font-size:clamp(24px,3.5vw,40px);line-height:1.15}
+@media(max-width:900px){
+ .scene-points{font-size:15px}
+ .scene-points li{margin:.18em 0}
+ .scene-chapters{column-gap:12px}
+ .scene-chapters button{font-size:12px}
+}
+@media(max-width:370px){.scene-chapters{column-gap:9px}.scene-chapters button{font-size:12px}}
+.about-points{margin:0 0 18px;padding-left:1.12em;font-size:clamp(17px,1.65vw,22px);line-height:1.5}
+.about-points li{margin:.3em 0}
+.about-points li::marker{color:var(--accent)}
+@media(max-width:760px){.about-points{font-size:17px}}

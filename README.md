@@ -26,7 +26,7 @@ The project reel uses native touch scrolling and CSS scroll snapping; mouse drag
 - theme.js: pre-paint theme preference and synchronization.
 - resume.html / resume.js: role- and skill-tailored selectable PDFs; original public résumé is a fallback.
 - assets/: optimized WebP portrait, actual project screenshots and illustrative scene photographs.
-- projects/: 12 independent and professional case stories with shareable URLs.
+- projects/: 12 independent and professional case stories with shareable URLs. The standalone and dialog stories use concise Problem, Solution and Impact bullets; independent projects add a practical How it works chapter. The generator also synchronizes the homepage scroll story from cases.json.
 - tests/browser_test.py: regression test suite; uses Python Playwright, Chromium and Poppler pdftotext.
 
 No salary expectations or business-services section is exposed. AI and ethical security learning is described as professional development, not invented expertise. No employer-private source code or screens are included.

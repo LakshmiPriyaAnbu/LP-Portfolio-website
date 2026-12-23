@@ -99,7 +99,7 @@
     story.chapters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
     story.label.textContent=q('.beat-label',beat).textContent.replace(/^\d+\s*\/\s*/,'');
     story.title.textContent=q('h4',beat).textContent;
-    story.description.textContent=beat.dataset.sceneSummary;
+    story.description.replaceChildren(...qa('.project-points li',beat).map(li=>li.cloneNode(true)));
     const tab=story.tabs[Math.min(Math.max(0,n-1),story.tabs.length-1)];if(tab&&!tab.classList.contains('active'))tab.click();
     story.visual.classList.toggle('scene-problem',n===0);
     if(manual&&story.bar)story.bar.style.width=((n+1)/story.beats.length*100)+'%';
