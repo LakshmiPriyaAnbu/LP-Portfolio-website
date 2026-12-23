@@ -1,3 +1,16 @@
+# v2: Power on, the portfolio game
+
+This branch replaces `index.html` with a 3D game: roll a brass marble across a circuit board and power on six parts to read about each project. A "Read as a page" button shows everything at once.
+
+- `index.html`: content, menus and the reading page
+- `game.js`: the board, physics and camera, using Three.js from jsDelivr
+- `fonts.css`: embedded Orbitron and Chakra Petch fonts
+- `me.webp`, `t0` to `t2` (`.webp`): pictures on the displays
+
+Run it with a local server, for example `python3 -m http.server`. The notes below describe the version on `main`.
+
+---
+
 # Lakshmi Priya A — Portfolio Website
 
 A single-page, responsive developer portfolio with light/dark theme support.
