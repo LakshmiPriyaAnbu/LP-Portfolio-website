@@ -1,18 +1,17 @@
-# v2: Power on, the portfolio game
+# LP's Path: a story game portfolio
 
-**[Open this version in the browser](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-game/index.html)** | [Open the scroll storytelling version](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-scroll-storytelling/index.html) | [Current live site](https://lakshmipriyaanbu.github.io/LP-Portfolio-website/)
+**[Play this version in the browser](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-game-lps-path/index.html)** | [Marble game](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-game/index.html) | [Scroll storytelling version](https://raw.githack.com/LakshmiPriyaAnbu/LP-Portfolio-website/v2-claude-scroll-storytelling/index.html) | [Current live site](https://lakshmipriyaanbu.github.io/LP-Portfolio-website/)
 
-GitHub Pages publishes only the `main` branch, so the first two links use raw.githack.com, a free preview service for public repositories. It can take a few minutes to show new changes.
+GitHub Pages publishes only the `main` branch, so the first three links use raw.githack.com, a free preview service for public repositories. It can take a few minutes to show new changes.
 
-This branch replaces `index.html` with a 3D game: roll a brass marble across a circuit board and power on six parts to read about each project. A "Read as a page" button shows everything at once.
+Walk with LP through eight tiny levels: college, first job, iPhone apps, smart devices, three projects and the things she likes. Each level has one simple task, one friend and one short story card. Every level can be skipped, and "Read as a page" shows everything at once.
 
-- `index.html`: content, menus and the reading page
-- `game.js`: the board, physics and camera, using Three.js from jsDelivr
-- `fonts.css`: embedded Orbitron and Chakra Petch fonts
-- `me.webp`, `t0` to `t2` (`.webp`): pictures on the displays
-- The published code is compacted. The readable source is kept privately by the owner
+- `index.html`: the words on every card, the menus and the reading page
+- `game.js`: levels, dialogue, walking and camera, using Three.js
+- `cast.js`: LP and her friends, modelled in code
+- `mini-*`, `git-*`, `spend-*` (`.webp`): project screenshots, shown with sample data
 - `resumes/`: seven one-page PDFs, one per role. Update a file and keep its name
-- `index.html` sets a content security policy that only allows files from this site
+- The published code is compacted. The readable source is kept privately by the owner
 
 Design, content and pictures © 2026 Lakshmi Priya A. All rights reserved.
 
