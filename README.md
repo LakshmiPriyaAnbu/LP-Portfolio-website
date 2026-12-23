@@ -1,3 +1,16 @@
+# v2: scroll storytelling
+
+This branch replaces `index.html` with a scroll-driven portfolio in mulberry, jade and champagne. Plain HTML, CSS and JavaScript, no build step.
+
+- `index.html`: all content, styles and script
+- `fonts.css`: embedded fonts
+- `k/`: frames of the key press
+- `p0`, `p1`, `p2`, `dev` (`.webp`): project and device pictures. Files ending in `z` are their depth maps
+
+Run it with a local server, for example `python3 -m http.server`. The notes below describe the version on `main`.
+
+---
+
 # Lakshmi Priya A — Portfolio Website
 
 A single-page, responsive developer portfolio with light/dark theme support.

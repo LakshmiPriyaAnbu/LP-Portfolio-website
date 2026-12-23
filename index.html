@@ -1,644 +1,318 @@
 <!DOCTYPE html>
-<html lang="en" data-default-theme="light">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lakshmi Priya A — Software Developer</title>
-<script>(function(){var r=document.documentElement;var s;try{s=localStorage.getItem("pf-theme");}catch(e){}var d=r.getAttribute("data-default-theme");var t=s||d||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="portfolio/pro.css">
+<meta charset="utf-8">
+<title>Lakshmi Priya A, iOS and full-stack developer in Chennai</title>
+<meta name="description" content="Lakshmi Priya A is a software developer in Chennai. She builds iOS apps in SwiftUI, web apps in Angular and Node.js, and ESP32 firmware for connected devices.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Lakshmi Priya A, iOS and full-stack developer in Chennai">
+<meta property="og:description" content="Lakshmi Priya A is a software developer in Chennai. She builds iOS apps in SwiftUI, web apps in Angular and Node.js, and ESP32 firmware for connected devices.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Lakshmi Priya A", "alternateName": "Lakshmi Priya Anbarasu", "jobTitle": "Software Developer", "description": "Lakshmi Priya A is a software developer in Chennai. She builds iOS apps in SwiftUI, web apps in Angular and Node.js, and ESP32 firmware for connected devices.", "email": "mailto:lakshmipriya.anbu07@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "worksFor": {"@type": "Organization", "name": "Greater Goods India"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "SSN College of Engineering"}, "knowsLanguage": ["en", "ta", "hi"], "knowsAbout": ["iOS development", "SwiftUI", "Angular", "TypeScript", "Node.js", "PostgreSQL", "ESP32", "LVGL", "Bluetooth Low Energy", "IoT"], "sameAs": ["https://github.com/LakshmiPriyaAnbu", "https://www.linkedin.com/in/lakshmi-priya-anbarasu-490463206"]}, "hasPart": [{"@type": "WebApplication", "name": "MiniRedis Visualizer", "url": "https://mini-redis-visualizer.onrender.com/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "description": "A Redis-style playground that shows how a database stores and expires data."}, {"@type": "WebApplication", "name": "GitQuest", "url": "https://gitquest-y41k.onrender.com/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "description": "A safe playground for learning Git commits, branches and merges."}, {"@type": "WebApplication", "name": "SpendWise", "url": "https://spendwise-vrcw.onrender.com/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "A personal finance dashboard for expenses, budgets and reports."}]}</script>
+<link rel="stylesheet" href="fonts.css">
 <style>
-  /* ============ Elevated creative build ============ */
-  :root {
-    --bg:#f5f4ef; --bg-2:#edeae2; --bg-3:#e5e1d7; --panel:#fffdf8;
-    --text:#15140f; --text-2:#5a574e; --text-3:#8c877b; --border:#e4e0d4; --border-2:#d6d0c1;
-    --accent:#4f46e5; --accent-2:#3f37d4; --accent-ink:#fff; --accent-weak:color-mix(in srgb, var(--accent) 12%, transparent);
-    --pop:#e8552b; /* warm secondary, used sparingly */
-  }
-  [data-theme="dark"] {
-    --bg:#0a0a0f; --bg-2:#101017; --bg-3:#18181f; --panel:#121219;
-    --text:#edecf3; --text-2:#9c99a9; --text-3:#6a6878; --border:#20202b; --border-2:#2d2d3b;
-    --accent:#8b8fff; --accent-2:#7c83ff; --accent-ink:#0a0a0f; --accent-weak:color-mix(in srgb, var(--accent) 18%, transparent);
-    --pop:#ff7a52;
-  }
-
-  body { overflow-x: hidden; }
-  /* grain + ambient glow */
-  body::before { content:""; position:fixed; inset:0; z-index:9998; pointer-events:none; opacity:.04; mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  [data-theme="dark"] body::before { mix-blend-mode:screen; opacity:.05; }
-  .glow { position:fixed; border-radius:50%; filter:blur(90px); z-index:-1; pointer-events:none; opacity:.5; }
-  .glow.g1 { top:-160px; right:-120px; width:520px; height:520px; background:radial-gradient(circle,var(--accent-weak),transparent 70%); }
-  .glow.g2 { bottom:6%; left:-160px; width:480px; height:480px; background:radial-gradient(circle,color-mix(in srgb,var(--pop) 14%,transparent),transparent 70%); }
-
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 var(--gut); }
-
-  /* floating pill nav */
-  .navwrap { position: sticky; top: 0; z-index: 70; padding: 16px var(--gut); display:flex; justify-content:center; }
-  .nav { width: 100%; max-width: 1080px; display:flex; align-items:center; justify-content:space-between;
-    background: color-mix(in srgb, var(--panel) 82%, transparent); backdrop-filter: blur(14px) saturate(1.2);
-    border:1px solid var(--border); border-radius: 999px; padding: 9px 9px 9px 18px; box-shadow: var(--shadow); }
-  .nav .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; letter-spacing:-0.01em; }
-  .nav .logo .dot { width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-weak); }
-  .nav-links { display:flex; align-items:center; gap:6px; }
-  .nav-links a { font-size:13.5px; color:var(--text-2); padding:8px 14px; border-radius:999px; transition: color .2s, background .2s; }
-  .nav-links a:hover { color:var(--text); background:var(--bg-2); }
-  .nav-right { display:flex; align-items:center; gap:8px; }
-  .nav .theme-toggle { border-radius:999px; }
-
-  /* hero */
-  .hero { display:grid; grid-template-columns: 1.35fr 0.65fr; gap: clamp(28px,4vw,56px); align-items:center; padding: clamp(40px,7vh,76px) 0 clamp(20px,3vh,34px); }
-  .hero .ey { display:inline-flex; align-items:center; gap:9px; margin-bottom:22px; padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--panel); }
-  .hero .ey .live { width:8px; height:8px; border-radius:50%; background:#22a05a; box-shadow:0 0 0 0 rgba(34,160,90,.5); animation: live 2.4s ease-out infinite; }
-  @keyframes live { 0%{box-shadow:0 0 0 0 rgba(34,160,90,.5);} 70%,100%{box-shadow:0 0 0 7px transparent;} }
-  @media (prefers-reduced-motion: reduce){ .hero .ey .live{animation:none;} }
-  .hero h1 { font-size: clamp(40px, 6.6vw, 88px); line-height:0.95; letter-spacing:-0.045em; font-weight:800; }
-  .hero h1 .ac { color: var(--accent); }
-  .hero h1 .out { -webkit-text-stroke: 1.5px var(--text); color: transparent; }
-  [data-theme="dark"] .hero h1 .out { -webkit-text-stroke-color: var(--text); }
-  .hero .lead { color:var(--text-2); font-size:18px; margin:24px 0 0; max-width:44ch; }
-  .hero .cta { display:flex; gap:11px; margin-top:28px; flex-wrap:wrap; }
-  .hero .quick { display:flex; gap:16px; margin-top:24px; }
-  .hero .quick a { color:var(--text-2); display:inline-flex; align-items:center; gap:7px; font-size:13.5px; transition:color .2s; }
-  .hero .quick a:hover { color:var(--accent); }
-  .hero .quick svg { width:18px; height:18px; }
-  .hero .portrait { position:relative; }
-  .hero .portrait image-slot { display:block; width:100%; height:auto; aspect-ratio:4/5; box-shadow: var(--shadow-lg); border-radius:20px; }
-  .hero .portrait img.me { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 20%; border-radius:20px; box-shadow:var(--shadow-lg); }
-  .hero .portrait .tag { position:absolute; left:14px; bottom:14px; z-index:3; }
-
-  /* marquee */
-  .marquee { overflow:hidden; border-block:1px solid var(--border); padding:18px 0; margin-top: clamp(20px,3vh,32px); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
-  .marquee .track { display:flex; gap:40px; width:max-content; animation: scroll 30s linear infinite; }
-  .marquee .track span { display:inline-flex; align-items:center; gap:40px; white-space:nowrap; font-size: clamp(18px,2.6vw,28px); font-weight:700; letter-spacing:-0.02em; color:var(--text-2); }
-  .marquee .track span::after { content:"✦"; color:var(--accent); font-size:14px; }
-  @keyframes scroll { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce){ .marquee .track{animation:none;} }
-
-  /* section heads */
-  section.blk { padding: clamp(50px,8vh,96px) 0; }
-  .blk-head { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:34px; }
-  .blk-head .num { font-family:var(--mono); font-size:13px; color:var(--accent); }
-  .blk-head h2 { font-size: clamp(28px,4.4vw,46px); letter-spacing:-0.035em; margin-top:8px; }
-  .blk-head .idx { font-family:var(--mono); font-size:12.5px; color:var(--text-3); white-space:nowrap; }
-
-  /* bento */
-  .bento { display:grid; grid-template-columns: repeat(6,1fr); gap:14px; grid-auto-rows: minmax(116px,auto); }
-  .card { border:1px solid var(--border); border-radius:18px; background:var(--panel); padding:24px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
-  .card .k { font-family:var(--mono); font-size:11px; color:var(--text-3); margin-bottom:12px; letter-spacing:.04em; }
-  .b-about { grid-column: span 3; grid-row: span 2; display:flex; flex-direction:column; }
-  .b-about .big { font-size: clamp(20px,2.3vw,27px); font-weight:700; letter-spacing:-0.02em; line-height:1.32; margin:0; }
-  .b-about .big .ac { color:var(--accent); }
-  .b-about p { color:var(--text-2); font-size:14.5px; margin:16px 0 0; }
-  .b-about .sig { margin-top:auto; padding-top:18px; font-family:var(--mono); font-size:12px; color:var(--text-3); }
-  .b-stats { grid-column: span 3; display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); padding:0; border:1px solid var(--border); }
-  .b-stats .s { background:var(--panel); padding:20px 22px; }
-  .b-stats .s .n { font-family:var(--mono); font-weight:700; font-size: clamp(24px,3vw,34px); letter-spacing:-0.03em; line-height:1; }
-  .b-stats .s .n .u { color:var(--accent); }
-  .b-stats .s .l { font-size:12.5px; color:var(--text-2); margin-top:7px; }
-  .b-now { grid-column: span 2; }
-  .b-now .badge-row { margin-top:4px; }
-  .b-now p { color:var(--text-2); font-size:13.5px; margin:12px 0 0; }
-  .b-edu { grid-column: span 1; }
-  .b-edu h4 { font-size:15px; line-height:1.2; }
-  .b-edu .s { color:var(--text-2); font-size:12.5px; margin-top:6px; }
-  .b-edu .meta { font-family:var(--mono); font-size:11px; color:var(--text-3); margin-top:8px; }
-
-  /* projects — text-forward cards */
-  .projects { display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:18px; }
-  .proj { position:relative; min-width:0; border:1px solid var(--border); border-radius:20px; background:var(--panel); padding:28px; display:flex; flex-direction:column; gap:14px; box-shadow:var(--shadow); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; text-decoration:none; color:inherit; overflow:hidden; }
-  .proj::after { content:""; position:absolute; left:0; top:0; width:0; height:3px; background:var(--accent); transition: width .4s cubic-bezier(.2,.7,.2,1); }
-  .proj:hover::after { width:100%; }
-  .proj:hover { transform: translateY(-5px); box-shadow:var(--shadow-lg); border-color:var(--border-2); }
-  .proj .pno { font-family:var(--mono); font-size:12px; color:var(--accent); }
-  .proj h3 { font-size: clamp(20px,2.4vw,26px); letter-spacing:-0.02em; display:flex; align-items:center; gap:10px; margin-top:2px; }
-  .proj h3 .arrow { color:var(--text-3); transition: transform .25s, color .25s; margin-left:auto; }
-  .proj:hover h3 .arrow { transform: translate(4px,-4px); color:var(--accent); }
-  .proj p { color:var(--text-2); font-size:14.5px; margin:0; flex:1; }
-  .proj .badge-row { margin-top:6px; }
-  .proj.wide { grid-column: 1 / -1; }
-  /* feature: full-width, editorial 2-column */
-  .proj.feature { grid-column: 1 / -1; display:grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px 48px; align-items:center; padding:36px; }
-  .proj.feature .fcol { display:flex; flex-direction:column; gap:14px; }
-  .proj.feature h3 { font-size: clamp(28px,4.2vw,50px); }
-  .proj.feature p { font-size:16px; }
-
-  /* live builds — showcase */
-  .builds { display:block; }
-  .showcase { display:grid; grid-template-columns: 0.82fr 1.18fr; gap: clamp(24px,3.6vw,52px); align-items:center; border:1px solid var(--border); border-radius:24px; background:var(--panel); box-shadow:var(--shadow); padding: clamp(24px,3vw,42px); }
-  .sc-info { display:flex; flex-direction:column; gap:16px; min-width:0; }
-  .sc-info .top { display:flex; align-items:center; gap:12px; }
-  .sc-info .pno { font-family:var(--mono); font-size:12px; color:var(--accent); }
-  .sc-info h3 { font-size: clamp(26px,3.2vw,40px); letter-spacing:-0.03em; }
-  .sc-info p { color:var(--text-2); font-size:15px; margin:0; line-height:1.62; }
-  .sc-info p + p { font-size:14px; color:var(--text-3); }
-  .sc-info .actions { display:flex; gap:11px; margin-top:6px; flex-wrap:wrap; }
-  .sc-shot { display:flex; flex-direction:column; gap:12px; min-width:0; }
-  .browser { border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow: var(--shadow-lg); background:var(--bg-2); }
-  .browser .bbar { display:flex; align-items:center; gap:7px; padding:10px 14px; background:var(--bg-3); border-bottom:1px solid var(--border); }
-  .browser .bbar i { width:11px; height:11px; border-radius:50%; display:block; }
-  .browser .bbar i:nth-child(1){ background:#ff5f57; } .browser .bbar i:nth-child(2){ background:#febc2e; } .browser .bbar i:nth-child(3){ background:#28c840; }
-  .browser .bbar .url { margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-3); background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:3px 12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .browser .scr { display:block; width:100%; aspect-ratio:2880/1800; object-fit:cover; object-position:top center; background:var(--bg-2); }
-  .thumbs { display:flex; gap:10px; }
-  .thumbs button { flex:1; min-width:0; border:1px solid var(--border); border-radius:10px; overflow:hidden; padding:0; cursor:pointer; background:var(--panel); transition: border-color .2s, transform .2s, box-shadow .2s; }
-  .thumbs button .tw { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top center; }
-  .thumbs button .tl { display:block; font-family:var(--mono); font-size:10.5px; color:var(--text-3); padding:6px 4px; letter-spacing:.02em; }
-  .thumbs button:hover { transform: translateY(-2px); border-color:var(--border-2); }
-  .thumbs button.active { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-weak); }
-  .thumbs button.active .tl { color:var(--accent); }
-
-  /* experience */
-  .exp { display:flex; flex-direction:column; }
-  .te { display:grid; grid-template-columns: 160px 1fr; gap:28px; padding:24px 0; border-top:1px solid var(--border); transition: padding .3s; }
-  .te:last-child { border-bottom:1px solid var(--border); }
-  .te:hover { padding-left:8px; }
-  .te .when { font-family:var(--mono); font-size:12.5px; color:var(--text-3); }
-  .te .when .badge { margin-top:10px; }
-  .te .role { font-size:18px; font-weight:700; }
-  .te .co { color:var(--accent); }
-  .te ul { margin:11px 0 0; padding:0; list-style:none; }
-  .te li { color:var(--text-2); font-size:14.5px; padding-left:20px; position:relative; margin-bottom:8px; }
-  .te li::before { content:"→"; position:absolute; left:0; color:var(--accent); font-size:12px; top:2px; }
-  .te .tags { margin-top:13px; }
-
-  /* stack */
-  .stack { display:grid; grid-template-columns: repeat(3,1fr); gap:14px; }
-  .scol { border:1px solid var(--border); border-radius:16px; background:var(--panel); padding:20px 22px; box-shadow:var(--shadow); }
-  .scol h4 { font-family:var(--mono); font-size:12px; color:var(--accent); margin-bottom:14px; font-weight:600; display:flex; align-items:center; gap:8px; }
-  .scol h4 svg { width:15px; height:15px; }
-
-  /* versatility + credentials */
-  .vgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(185px,1fr)); gap:14px; margin-bottom:14px; }
-  .vcard { border:1px solid var(--border); border-radius:16px; background:var(--panel); padding:22px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:11px; transition: transform .25s, border-color .25s, box-shadow .25s; }
-  .vcard:hover { transform:translateY(-4px); border-color:var(--border-2); box-shadow:var(--shadow-lg); }
-  .vcard .ic { width:40px; height:40px; border-radius:11px; background:var(--accent-weak); color:var(--accent); display:grid; place-items:center; }
-  .vcard .ic svg { width:20px; height:20px; }
-  .vcard h4 { font-size:16px; }
-  .vcard p { color:var(--text-2); font-size:13.5px; margin:0; flex:1; line-height:1.55; }
-  .vcard .tag2 { font-family:var(--mono); font-size:11px; letter-spacing:.04em; }
-  .vcard .tag2.prod { color:var(--accent); }
-  .vcard .tag2.learn { color:var(--pop); }
-  .creds { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-  .cred { border:1px solid var(--border); border-radius:16px; background:var(--panel); padding:22px; box-shadow:var(--shadow); display:flex; gap:14px; align-items:flex-start; }
-  .cred .mk { width:42px; height:42px; border-radius:11px; background:var(--accent-weak); color:var(--accent); display:grid; place-items:center; flex:none; }
-  .cred .mk svg { width:21px; height:21px; }
-  .cred .k { font-family:var(--mono); font-size:11px; color:var(--text-3); margin-bottom:6px; }
-  .cred h4 { font-size:15px; line-height:1.25; }
-  .cred .s { color:var(--text-2); font-size:13px; margin-top:6px; }
-
-  /* footer CTA */
-  .cta-big { position:relative; padding: clamp(56px,10vh,120px) 0 clamp(40px,6vh,70px); text-align:center; }
-  .cta-big .num { font-family:var(--mono); font-size:13px; color:var(--accent); }
-  .cta-big h2 { font-size: clamp(44px,10vw,140px); line-height:0.92; letter-spacing:-0.05em; font-weight:800; margin:16px 0 0; }
-  .cta-big h2 .it { font-weight:400; font-style:italic; color:var(--accent); }
-  .cta-big .mail { display:inline-block; margin-top:30px; font-size: clamp(18px,2.4vw,26px); font-weight:700; letter-spacing:-0.02em; border-bottom:2px solid var(--accent); padding-bottom:4px; transition:color .25s; }
-  .cta-big .mail:hover { color:var(--accent); }
-  .cta-big .ways { display:flex; gap:11px; justify-content:center; margin-top:34px; flex-wrap:wrap; }
-  footer.foot { padding:28px 0 40px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-family:var(--mono); font-size:12px; color:var(--text-3); }
-  footer.foot a { color:var(--text-2); } footer.foot a:hover { color:var(--text); }
-
-  /* anchor offset under the sticky nav + active link state */
-  #about,#work,#builds,#experience,#stack,#versatility,#contact { scroll-margin-top: 100px; }
-  .nav-links a.active { color: var(--text); background: var(--bg-2); }
-
-  @media (max-width: 900px) {
-    .nav-links { display:none; }
-    .hero { grid-template-columns:1fr; }
-    .hero .portrait { max-width:340px; }
-    .marquee .track { animation-duration:22s; }
-    .bento { grid-template-columns: repeat(2,1fr); }
-    .b-about, .b-stats, .b-now { grid-column: span 2; grid-row:auto; }
-    .b-edu { grid-column: span 2; }
-    .projects { grid-template-columns:1fr; }
-    .showcase { grid-template-columns:1fr; gap:22px; }
-    .proj { padding:22px; }
-    .proj h3 { font-size:21px; }
-    .proj.feature { grid-template-columns:1fr; gap:16px; padding:22px; }
-    .proj.feature h3 { font-size:26px; }
-    .proj.feature p { font-size:15px; }
-    .stack { grid-template-columns:1fr; }
-    .vgrid { grid-template-columns:1fr 1fr; }
-    .creds { grid-template-columns:1fr; }
-    .te { grid-template-columns:1fr; gap:8px; }
-  }
-  @media (max-width: 560px) { .vgrid { grid-template-columns:1fr; } }
+/* Mulberry, deep jade and champagne, with brass as the metal. Aubergine is the ink. */
+:root{--rose:#8a4450;--sage:#205c53;--lilac:#d2bd9d;--gold:#8a4450;--ink:#35101f;--soft:#f8e9d6;--pad:clamp(20px,4vw,72px);--brass:linear-gradient(170deg,#f0cf97,#d0a261 45%,#b98645);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px;background:var(--rose);}
+body{margin:0;color:var(--soft);background:var(--rose);font:400 clamp(17px,1.25vw,20px)/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big{font-family:Fahkwang,Georgia,serif;font-weight:600;line-height:1.04;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(38px,5.2vw,96px)}p{margin:0;max-width:34em}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.08em}a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.key{display:inline-block;background:var(--brass);color:var(--ink);font-weight:600;text-decoration:none;padding:13px 24px 14px;border-radius:6px;box-shadow:inset 0 1px 0 #ffe9c4,0 2px 0 #7a5424,0 10px 24px rgb(20 5 10/.28);transition:transform .1s,box-shadow .1s}
+.key:hover{filter:brightness(1.06)}.key:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #ffe9c4,0 0 0 #7a5424}
+.row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#wipe{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
+main>section,.hold{position:relative}
+.depth{position:absolute;inset:0;overflow:clip}.depth img,.depth canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+dl.star{margin:0;display:grid;grid-template-columns:4.9em minmax(0,1fr);gap:.55em .8em}.star dt{font-weight:700}.star dd{margin:0;max-width:30em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="glow g1"></div>
-<div class="glow g2"></div>
 
-<div data-screen-label="Portfolio">
+<style>
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;gap:clamp(14px,2.2vw,34px);align-items:center;padding:14px var(--pad);transition:transform .35s,background .25s,color .25s}
+header.bar{background:rgb(46 14 28/.96);color:var(--soft)}.n{margin-right:auto;font-weight:700}
+header a{text-decoration:none;padding:8px 0}header a[aria-current]{box-shadow:inset 0 -2px 0 #d9ae6d}
+.skip{color:var(--ink);position:fixed;left:12px;top:-80px;z-index:10;background:var(--soft);padding:12px 18px;border-radius:10px}.skip:focus{top:10px}header a:hover{text-decoration:underline}
+header.bar :focus-visible{outline-color:var(--soft)}
+@media(max-width:680px){header{gap:16px;font-size:16px;padding-block:10px}.n{font-size:0}.n::before{content:"LP";font-size:18px}header a:nth-child(3){display:none}}
+</style>
+<a class="skip" href="#work">Skip to projects</a>
+<header>
+  <a class="n" href="#key">Lakshmi Priya A</a>
+  <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><a class="cv" href="https://lakshmipriyaanbu.github.io/LP-Portfolio-website/uploads/LakshmiPriya_resume.pdf">Résumé</a>
+</header>
 
-  <div class="navwrap">
-    <nav class="nav">
-      <div class="logo"><span class="dot"></span> Lakshmi Priya A</div>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#builds">Builds</a>
-        <a href="#experience">Experience</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div class="nav-right">
-        <a class="btn btn-primary" href="uploads/LakshmiPriya_resume.pdf" download="LakshmiPriyaResume.pdf" target="_blank" rel="noopener" style="padding:9px 16px;font-size:13px;border-radius:999px">Résumé</a>
-        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2 12h2M20 12h2M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <main class="wrap">
-
-    <section class="hero">
-      <div>
-        <h1>Software<br>developer who<br>builds <span class="ac">things</span><br>that <span class="out">work.</span></h1>
-        <p class="lead">I'm Lakshmi Priya — I build reliable, user-friendly products across iOS, web, backend &amp; connected devices, with a growing focus on AI &amp; GenAI.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#work">View my work
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#contact">Let's talk</a>
-        </div>
-        <div class="quick">
-          <a href="https://github.com/LakshmiPriyaAnbu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a>
-          <a href="http://www.linkedin.com/in/lakshmi-priya-anbarasu-490463206" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
-          <a href="mailto:lakshmipriya.anbu07@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Email</a>
-        </div>
-      </div>
-      <div class="portrait">
-        <img class="me" src="photo.jpg" alt="Lakshmi Priya A">
-        <span class="status tag"><span class="live"></span> Chennai, India</span>
-      </div>
-    </section>
-  </main>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="track">
-      <span>SwiftUI</span><span>iOS Development</span><span>Embedded · ESP32</span><span>LVGL · BLE</span><span>Angular</span><span>Node.js</span><span>AI · GenAI</span><span>App Clips · NFC</span>
-      <span>SwiftUI</span><span>iOS Development</span><span>Embedded · ESP32</span><span>LVGL · BLE</span><span>Angular</span><span>Node.js</span><span>AI · GenAI</span><span>App Clips · NFC</span>
+<canvas id="wipe" aria-hidden="true"></canvas>
+<main>
+<style>
+#key{height:255vh;background:var(--rose)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+#film{position:absolute;inset:0;width:100%;height:100%}
+#hero{position:absolute;left:var(--pad);right:var(--pad);top:clamp(84px,13vh,140px)}
+#hero h1{font-size:clamp(42px,6.5vw,128px);line-height:1;transform-origin:0 100%;white-space:nowrap}
+#hero p{margin:.5em 0 1.2em;max-width:31em}#hero .role{font-size:clamp(21px,2vw,34px);font-weight:700;line-height:1.2;margin:1em 0 0}
+#parts{position:absolute;left:var(--pad);top:clamp(80px,12vh,130px);width:min(39vw,600px);visibility:hidden}
+#parts h2{font-size:clamp(30px,3.6vw,64px);margin-bottom:.5em}
+#parts li{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px;padding:.42em 0;opacity:0}
+#parts ul{list-style:none;margin:0;padding:0}
+#parts b{font-weight:700}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires path{fill:none;stroke:#e9c48b;stroke-width:1.4}#wires circle{fill:#e9c48b}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  #hero h1{font-size:13.6vw;white-space:normal}#hero h1 br{display:none}
+  #parts{left:0;right:0;width:auto;top:auto;bottom:0;background:var(--rose);padding:22px var(--pad) 26px;}
+  #parts h2{font-size:8vw}#parts li{grid-template-columns:6.2em minmax(0,1fr);padding:.28em 0}#wires{display:none}
+}
+</style>
+<section id="key" aria-label="Introduction">
+  <div class="pin">
+    <canvas id="film" role="img" aria-label="A mulberry keyboard with a brass Enter key"></canvas>
+    <div id="hero">
+      <h1>I build what happens <br>after you press a key</h1>
+      <p class="role">Lakshmi Priya A, software developer in Chennai</p>
+      <p>I make iOS apps, web apps, backends and device firmware. I've worked at Greater Goods since 2024.</p>
+      <div class="row"><a class="key" href="#work">See my work</a><a href="https://lakshmipriyaanbu.github.io/LP-Portfolio-website/uploads/LakshmiPriya_resume.pdf">Résumé (PDF)</a></div>
+    </div>
+    <svg id="wires" aria-hidden="true"></svg>
+    <div id="parts">
+      <h2>My stack, taken apart</h2>
+      <ul>
+        <li><b>iOS</b><span>Swift, SwiftUI, UIKit, Core Data</span></li>
+        <li><b>Web</b><span>Angular, TypeScript, HTML, CSS</span></li>
+        <li><b>Backend</b><span>Node.js, Express, PostgreSQL</span></li>
+        <li><b>AI, learning now</b><span>Python, LLMs, RAG, MCP</span></li>
+        <li><b>Firmware</b><span>C, ESP32, LVGL, Bluetooth LE</span></li>
+      </ul>
     </div>
   </div>
+</section>
 
-  <main class="wrap">
+<style>
+#work{background:var(--sage)}.hold{height:155vh;height:155svh;background:var(--sage)}
+.p{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:clip;background:var(--sage);display:flex;align-items:center;padding:0 var(--pad)}
+.p::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--sage) 9%,rgb(32 92 83/.9) 26%,rgb(32 92 83/.55) 36%,transparent 47%)}
+.p .depth{inset:0 -3% 0 3%}.p.r .depth{inset:0 6% 0 -6%}
+.p.r{justify-content:flex-end}.p.r::before{transform:scaleX(-1)}.p.r div.t{width:min(28vw,500px)}
+.p div.t{position:relative;z-index:2;width:min(33vw,560px);display:grid;gap:1.05em}
+.p h3{font-size:clamp(34px,3.7vw,70px)}
+.p small{font-size:clamp(16px,1.1vw,18px)}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .p,.p.r{align-items:flex-end;justify-content:stretch;padding-bottom:30px}
+  .p .depth,.p.r .depth{inset:0 0 51%}.p::before{background:linear-gradient(0deg,var(--sage) 50%,transparent 60%)!important}.p div.t{gap:.7em}.star{gap:.35em .7em!important;line-height:1.35}
+  .p div.t,.p.r div.t{width:100%}.p h3{font-size:10.4vw}
+}
+</style>
+<section id="work" aria-labelledby="wh">
+  <h2 class="sr" id="wh">Work</h2>
+  <div class="hold"><article class="p" id="miniredis"><div class="depth" data-d="p0z.webp" data-fx=".72"><img src="p0.webp" alt="MiniRedis Visualizer running on a display chip on a jade circuit board"></div>
+    <div class="t"><h3>MiniRedis Visualizer</h3><dl class="star"><dt>Problem</dt><dd>Databases work out of sight, so caching and expiry are hard to picture.</dd><dt>Built</dt><dd>A Redis-style playground. Run a command and watch keys, values and timers change live.</dd><dt>Result</dt><dd>You see what each command does instead of memorising it.</dd></dl><small>Angular, TypeScript, Node.js, Express</small><div class="row"><a class="key" href="https://mini-redis-visualizer.onrender.com/">Open MiniRedis</a><a href="https://github.com/LakshmiPriyaAnbu/mini-redis-visualizer">Code</a></div></div></article></div>
+  <div class="hold"><article class="p r" id="gitquest"><div class="depth" data-d="p1z.webp" data-fx=".34"><img src="p1.webp" alt="GitQuest running on a display chip on a jade circuit board"></div>
+    <div class="t"><h3>GitQuest</h3><dl class="star"><dt>Problem</dt><dd>Practising Git on a real project risks losing your work.</dd><dt>Built</dt><dd>A safe place to run Git commands. Files, commits, branches and merge conflicts are all visible.</dd><dt>Result</dt><dd>You learn what a command does before it touches real code.</dd></dl><small>Angular, TypeScript, Node.js, Express</small><div class="row"><a class="key" href="https://gitquest-y41k.onrender.com/">Open GitQuest</a><a href="https://github.com/LakshmiPriyaAnbu/GitQuest">Code</a></div></div></article></div>
+  <div class="hold"><article class="p" id="spendwise"><div class="depth" data-d="p2z.webp" data-fx=".72"><img src="p2.webp" alt="SpendWise running on a display chip on a jade circuit board"></div>
+    <div class="t"><h3>SpendWise</h3><dl class="star"><dt>Problem</dt><dd>Spending is scattered across bank statements, receipts and apps.</dd><dt>Built</dt><dd>One dashboard with statement import, automatic categories, duplicate checks and budgets.</dd><dt>Result</dt><dd>You see where the money goes, and which budgets are close.</dd></dl><small>Angular, TypeScript, Express, Prisma, PostgreSQL</small><div class="row"><a class="key" href="https://spendwise-vrcw.onrender.com/">Open SpendWise</a><a href="https://github.com/LakshmiPriyaAnbu/SpendWise">Code</a></div></div></article></div>
+</section>
 
-    <section class="blk" id="about">
-      <div class="blk-head">
-        <div><span class="num">01 — about</span><h2>The snapshot</h2></div>
-        <span class="idx">// who i am</span>
-      </div>
-      <div class="bento">
-        <div class="card b-about">
-          <div class="k">// profile</div>
-          <p class="big">Most engineers pick mobile, backend, or hardware. I like building across <span class="ac">all three</span> — and solving the gaps between them.</p>
-          <p>I build BLE-connected iOS apps with Swift, SwiftUI, Combine &amp; SwiftData; REST APIs with Node.js and PostgreSQL; and embedded firmware with C and LVGL. At Greater Goods I take features from idea to production — designing experiences that talk seamlessly to smart hardware, with a focus on performance, clean architecture, and real users.</p>
-          <div class="sig">— always learning, always shipping</div>
-        </div>
-        <div class="card b-stats">
-          <div class="s"><div class="n">2<span class="u">+</span></div><div class="l">Years building software</div></div>
-          <div class="s"><div class="n">6</div><div class="l">Apps &amp; projects shipped</div></div>
-          <div class="s"><div class="n">4</div><div class="l">Layers — iOS · web · backend · embedded</div></div>
-          <div class="s"><div class="n">15<span class="u">+</span></div><div class="l">Tools &amp; frameworks</div></div>
-        </div>
-        <div class="card b-now">
-          <div class="k">// currently exploring</div>
-          <div class="badge-row"><span class="badge"><span class="dot"></span>LLMs</span><span class="badge">RAG</span><span class="badge">MCP</span><span class="badge">Python</span></div>
-          <p>Testing and upskilling in generative-AI technologies for upcoming AI-focused initiatives.</p>
-        </div>
-        <div class="card b-edu">
-          <div class="k">// education</div>
-          <h4>B.E. Electrical &amp; Electronics Engineering</h4>
-          <div class="s">SSN College of Engineering, Chennai</div>
-          <div class="meta">Nov 2020 — May 2024</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="blk" id="work">
-      <div class="blk-head">
-        <div><span class="num">02 — projects</span><h2>Projects</h2></div>
-        <span class="idx">07 total</span>
-      </div>
-      <div class="projects">
-        <a class="proj feature" href="#">
-          <div class="fcol">
-            <span class="pno">01 · iOS — Connected Health · Featured</span>
-            <h3>ME App <span class="arrow">↗</span></h3>
-            <div class="badge-row"><span class="badge"><span class="dot"></span>SwiftUI</span><span class="badge">UIKit</span><span class="badge">Core Data</span><span class="badge">SwiftData</span><span class="badge">Bluetooth</span></div>
-          </div>
-          <p>A connected health &amp; measurement app. I built iOS features for connected devices — Bluetooth pairing, live and stable measurements, and device data handling — plus a customizable dashboard with drag-and-drop metric cards (iPhone-home-screen style) using UIKit + SwiftUI, and Apple-Health-inspired trend visualizations for readable measurement history.</p>
-        </a>
-        <a class="proj" href="#">
-          <span class="pno">02 · iOS · App Clip</span>
-          <h3>Sage Kettle App <span class="arrow">↗</span></h3>
-          <p>An interactive Smart Kettle experience with clear navigation — plus an App Clip for lightweight access without a full install, launched via an NFC tag flow to improve onboarding.</p>
-          <div class="badge-row"><span class="badge">SwiftUI</span><span class="badge">App Clips</span><span class="badge">NFC</span></div>
-        </a>
-        <a class="proj" href="#">
-          <span class="pno">03 · iOS + Backend</span>
-          <h3>Sage <span class="arrow">↗</span></h3>
-          <p>A nutrition &amp; measurement app: ingredient search, filtering, and nutrition interfaces, with Bluetooth scale workflows for real-time capture and backend API routes + database operations behind them.</p>
-          <div class="badge-row"><span class="badge">SwiftUI</span><span class="badge">Bluetooth</span><span class="badge">Backend APIs</span></div>
-        </a>
-        <a class="proj" href="#">
-          <span class="pno">04 · iOS</span>
-          <h3>Internal Test App <span class="arrow">↗</span></h3>
-          <p>A Bluetooth device-testing app: discovery, connection, authentication, and measurement-data handling — with reliability from structured state management, async operations, and Core Data storage.</p>
-          <div class="badge-row"><span class="badge">SwiftUI</span><span class="badge">UIKit</span><span class="badge">Core Data</span></div>
-        </a>
-        <a class="proj" href="#">
-          <span class="pno">05 · Embedded</span>
-          <h3>Firmware &amp; Display UI <span class="arrow">↗</span></h3>
-          <p>Smart Kettle &amp; BPM display work: device setup workflows and BPM display screens built in LVGL, with reusable UI components and validation that routes invalid measurements to the right warning/error screens.</p>
-          <div class="badge-row"><span class="badge"><span class="dot"></span>Embedded C</span><span class="badge">ESP32</span><span class="badge">LVGL</span></div>
-        </a>
-        <a class="proj" href="#">
-          <span class="pno">06 · Web</span>
-          <h3>Angular Web App <span class="arrow">↗</span></h3>
-          <p>Responsive Angular components and workflow screens across multiple modules, with reusable components and optimized state handling for consistency, usability, and performance.</p>
-          <div class="badge-row"><span class="badge">Angular</span><span class="badge">TypeScript</span><span class="badge">HTML/CSS</span></div>
-        </a>
-        <a class="proj" href="#">
-          <span class="pno">07 · Alexa · Connected Device</span>
-          <h3>Sage Smart Kettle — Alexa APL UI <span class="arrow">↗</span></h3>
-          <p>A screen-based Alexa companion interface for a smart kettle, built in Alexa Presentation Language for Echo Show. A multi-screen flow — device carousel, a schedule screen with an interactive drag temperature dial, presets, confirmation, and an inline-video learn screen — with custom Alexa Vector Graphics and <code style="font-family:var(--mono);font-size:.9em;">SendEvent</code> hooks back to the skill layer.</p>
-          <div class="badge-row"><span class="badge"><span class="dot"></span>APL 2024.3</span><span class="badge">Alexa Vector Graphics</span><span class="badge">Alexa Skills Kit</span><span class="badge">Echo Show</span></div>
-        </a>
-      </div>
-    </section>
-
-    <section class="blk" id="builds">
-      <div class="blk-head">
-        <div><span class="num">03 — live builds</span><h2>Try it live</h2></div>
-        <span class="idx">03 live · open the running app</span>
-      </div>
-      <div class="builds">
-        <div class="showcase">
-          <div class="sc-info">
-            <div class="top"><span class="pno">01 · playground</span><span class="status"><span class="live"></span> Live</span></div>
-            <h3>MiniRedis Visualizer</h3>
-            <p>An interactive Redis learning playground where you run Redis-like commands and see how in-memory key-value storage, TTL expiry, command parsing, data types and backend state updates actually work — in real time.</p>
-            <p>It includes a Redis-style command terminal, a live memory table, command history, an explanation panel, a TTL eviction loop, type-safe List / Hash / Set operations, and a backend store powered by a JavaScript <code style="font-family:var(--mono);font-size:.9em;background:var(--bg-2);border:1px solid var(--border);border-radius:5px;padding:1px 6px;">Map</code>.</p>
-            <div class="badge-row"><span class="badge"><span class="dot"></span>Angular</span><span class="badge">TypeScript</span><span class="badge">Node.js</span><span class="badge">Express.js</span><span class="badge">REST API</span><span class="badge">JavaScript Map</span><span class="badge">Render</span></div>
-            <div class="actions">
-              <a class="btn btn-primary" href="https://mini-redis-visualizer.onrender.com/" target="_blank" rel="noopener">Live demo
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="sc-shot">
-            <div class="browser">
-              <div class="bbar"><i></i><i></i><i></i><span class="url">mini-redis-visualizer.onrender.com · command mode</span></div>
-              <img class="scr" id="scMain" src="uploads/shot-command.png" alt="MiniRedis Visualizer — command mode">
-            </div>
-            <div class="thumbs" role="tablist">
-              <button type="button" class="active" data-src="uploads/shot-command.png" data-url="mini-redis-visualizer.onrender.com · command mode" aria-label="Command mode"><img class="tw" src="uploads/shot-command.png" alt=""><span class="tl">Command mode</span></button>
-              <button type="button" data-src="uploads/shot-datatypes.png" data-url="mini-redis-visualizer.onrender.com · data types" aria-label="Data types"><img class="tw" src="uploads/shot-datatypes.png" alt=""><span class="tl">Data types</span></button>
-              <button type="button" data-src="uploads/shot-memory.png" data-url="mini-redis-visualizer.onrender.com · memory store" aria-label="Live memory store"><img class="tw" src="uploads/shot-memory.png" alt=""><span class="tl">Memory store</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="showcase" style="margin-top:22px">
-          <div class="sc-info">
-            <div class="top"><span class="pno">02 · learning platform</span><span class="status"><span class="live"></span> Live</span></div>
-            <h3>GitQuest — Visual Git Playground</h3>
-            <p>A gamified Git learning platform that turns version control into a quest. Run real Git commands in a simulator and watch files travel from your working directory to staging to glowing commit crystals — while a commit graph, branch map, and merge simulator show exactly what happens under the hood.</p>
-            <p>Guided quests, XP, levels and badges track your progress; a Command Lab breaks down each command with syntax, examples and quizzes; and a GitHub Visualizer turns any profile into a quest log of repos, streaks and contributions.</p>
-            <div class="badge-row"><span class="badge"><span class="dot"></span>TypeScript</span><span class="badge">Git Simulator</span><span class="badge">Commit Graph</span><span class="badge">Gamified XP</span><span class="badge">GitHub API</span><span class="badge">Render</span></div>
-            <div class="actions">
-              <a class="btn btn-primary" href="https://gitquest-y41k.onrender.com/" target="_blank" rel="noopener">Live demo
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="sc-shot">
-            <div class="browser">
-              <div class="bbar"><i></i><i></i><i></i><span class="url">gitquest-y41k.onrender.com · home</span></div>
-              <img class="scr" src="uploads/01-dashboard.png" alt="GitQuest — home dashboard">
-            </div>
-            <div class="thumbs" role="tablist">
-              <button type="button" class="active" data-src="uploads/01-dashboard.png" data-url="gitquest-y41k.onrender.com · home" aria-label="Home dashboard"><img class="tw" src="uploads/01-dashboard.png" alt=""><span class="tl">Home</span></button>
-              <button type="button" data-src="uploads/02-playground.png" data-url="gitquest-y41k.onrender.com · git playground" aria-label="Git Playground"><img class="tw" src="uploads/02-playground.png" alt=""><span class="tl">Playground</span></button>
-              <button type="button" data-src="uploads/08-github-visualizer.png" data-url="gitquest-y41k.onrender.com · github visualizer" aria-label="GitHub Visualizer"><img class="tw" src="uploads/08-github-visualizer.png" alt=""><span class="tl">GitHub Viz</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="showcase" style="margin-top:22px">
-          <div class="sc-info">
-            <div class="top"><span class="pno">03 · full-stack fintech</span><span class="status"><span class="live"></span> Live</span></div>
-            <h3>SpendWise — Finance Tracker</h3>
-            <p>A full-stack personal finance tracker that helps you manage expenses, scan receipts, import bank statements and understand where your money really goes. It turns raw spending into a clean dashboard: total balance, income vs. expenses, savings rate and a spend-by-category breakdown, all in one glance.</p>
-            <p>Real fintech workflows throughout — automatic transaction categorization, per-category monthly budgets with on-track/close alerts, six-month spending trends and exportable PDF/CSV reports, plus privacy-conscious handling that masks and auto-deletes raw statements.</p>
-            <div class="badge-row"><span class="badge"><span class="dot"></span>Full-stack</span><span class="badge">Receipt OCR</span><span class="badge">Statement Import</span><span class="badge">Budgets</span><span class="badge">Analytics</span><span class="badge">Render</span></div>
-            <div class="actions">
-              <a class="btn btn-primary" href="https://spendwise-vrcw.onrender.com" target="_blank" rel="noopener">Live demo
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </div>
-          </div>
-          <div class="sc-shot">
-            <div class="browser">
-              <div class="bbar"><i></i><i></i><i></i><span class="url">spendwise-vrcw.onrender.com · dashboard</span></div>
-              <img class="scr" src="uploads/02-dashboard.png" alt="SpendWise — dashboard">
-            </div>
-            <div class="thumbs" role="tablist">
-              <button type="button" class="active" data-src="uploads/02-dashboard.png" data-url="spendwise-vrcw.onrender.com · dashboard" aria-label="Dashboard"><img class="tw" src="uploads/02-dashboard.png" alt=""><span class="tl">Dashboard</span></button>
-              <button type="button" data-src="uploads/06-analytics.png" data-url="spendwise-vrcw.onrender.com · analytics" aria-label="Analytics"><img class="tw" src="uploads/06-analytics.png" alt=""><span class="tl">Analytics</span></button>
-              <button type="button" data-src="uploads/05-budgets.png" data-url="spendwise-vrcw.onrender.com · budgets" aria-label="Budgets"><img class="tw" src="uploads/05-budgets.png" alt=""><span class="tl">Budgets</span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="blk" id="experience">
-      <div class="blk-head"><div><span class="num">04 — experience</span><h2>Where I've worked</h2></div><span class="idx">Greater Goods India</span></div>
-      <div class="exp">
-        <div class="te">
-          <div class="when">Jun 2024 — Present<div class="badge">Full-time</div></div>
-          <div>
-            <div class="role">Software Developer · <span class="co">Greater Goods India</span></div>
-            <ul>
-              <li>Contribute across iOS, web, backend, and embedded projects — delivering high-quality features, responsive interfaces, and reliable user experiences.</li>
-              <li>Build iOS features and reusable UI components, and enhance Angular-based web components.</li>
-              <li>Work on embedded firmware display interfaces using C, ESP32, and LVGL for connected device products.</li>
-              <li>Support backend API integrations and upskill in LLM, RAG, and MCP for upcoming AI initiatives.</li>
-            </ul>
-            <div class="badge-row tags"><span class="badge">SwiftUI</span><span class="badge">Angular</span><span class="badge">ESP32 · LVGL</span><span class="badge">LLMs · RAG · MCP</span></div>
-          </div>
-        </div>
-        <div class="te">
-          <div class="when">Jan 2024 — May 2024<div class="badge">Internship</div></div>
-          <div>
-            <div class="role">Software Developer Intern · <span class="co">Greater Goods India</span></div>
-            <ul>
-              <li>Built backend APIs, managed PostgreSQL databases, and used GitHub for version control.</li>
-              <li>Assisted with API documentation, testing, and collaborative software development processes.</li>
-            </ul>
-            <div class="badge-row tags"><span class="badge">Node.js</span><span class="badge">Express</span><span class="badge">PostgreSQL</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="blk" id="stack">
-      <div class="blk-head"><div><span class="num">05 — stack</span><h2>Skills &amp; tools</h2></div></div>
-      <div class="stack">
-        <div class="scol">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>mobile / iOS</h4>
-          <div class="badge-row"><span class="badge"><span class="dot"></span>Swift</span><span class="badge">SwiftUI</span><span class="badge">Combine</span><span class="badge">UIKit</span><span class="badge">Core Data</span><span class="badge">SwiftData</span><span class="badge">MVVM</span></div>
-        </div>
-        <div class="scol">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v14H4z"/><path d="M2 22h20"/></svg>frontend</h4>
-          <div class="badge-row"><span class="badge"><span class="dot"></span>JavaScript</span><span class="badge">TypeScript</span><span class="badge">Angular</span><span class="badge">HTML</span><span class="badge">CSS</span></div>
-        </div>
-        <div class="scol">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>backend</h4>
-          <div class="badge-row"><span class="badge"><span class="dot"></span>Node.js</span><span class="badge">Express.js</span><span class="badge">REST APIs</span><span class="badge">PostgreSQL</span><span class="badge">Firebase</span></div>
-        </div>
-        <div class="scol">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>embedded / firmware</h4>
-          <div class="badge-row"><span class="badge"><span class="dot"></span>Embedded C</span><span class="badge">ESP32</span><span class="badge">LVGL</span><span class="badge">BLE</span><span class="badge">Microcontrollers</span></div>
-        </div>
-        <div class="scol">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c1.5.5 3 2 3 4.5 0 1-.3 1.8-.8 2.5.5.7.8 1.6.8 2.5 0 2.5-2 4.5-4.5 4.5A3.5 3.5 0 0 1 12 22a3.5 3.5 0 0 1-2.7-1.5C6.8 20.5 5 18.5 5 16c0-.9.3-1.8.8-2.5A4.2 4.2 0 0 1 5 11c0-2.5 1.5-4 3-4.5a4 4 0 0 1 4-4Z"/></svg>ai / genai</h4>
-          <div class="badge-row"><span class="badge"><span class="dot"></span>Python</span><span class="badge">Generative AI</span><span class="badge">LLMs</span><span class="badge">RAG</span><span class="badge">MCP</span></div>
-        </div>
-        <div class="scol">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a1.4 1.4 0 0 0 2 2l6-6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3Z"/></svg>devops &amp; tools</h4>
-          <div class="badge-row"><span class="badge">Git</span><span class="badge">GitHub</span><span class="badge">Docker</span><span class="badge">Kubernetes</span><span class="badge">Postman</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="blk" id="versatility">
-      <div class="blk-head"><div><span class="num">06 — versatility</span><h2>Comfortable across the stack</h2></div><span class="idx">// range &amp; credentials</span></div>
-      <div class="vgrid">
-        <div class="vcard">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
-          <h4>Mobile / iOS</h4>
-          <p>Shipped SwiftUI + UIKit apps with Bluetooth, Core Data, gestures and animations.</p>
-          <span class="tag2 prod">● production</span>
-        </div>
-        <div class="vcard">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v14H4z"/><path d="M2 22h20"/></svg></div>
-          <h4>Web / Frontend</h4>
-          <p>Built responsive Angular modules with reusable, performant components.</p>
-          <span class="tag2 prod">● production</span>
-        </div>
-        <div class="vcard">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
-          <h4>Backend / APIs</h4>
-          <p>Designed REST APIs and managed PostgreSQL databases through an engineering internship.</p>
-          <span class="tag2 prod">● production</span>
-        </div>
-        <div class="vcard">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
-          <h4>Embedded / Firmware</h4>
-          <p>Built device display UIs and firmware flows on ESP32 with LVGL and BLE for connected products.</p>
-          <span class="tag2 prod">● production</span>
-        </div>
-        <div class="vcard">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c1.5.5 3 2 3 4.5 0 1-.3 1.8-.8 2.5.5.7.8 1.6.8 2.5 0 2.5-2 4.5-4.5 4.5A3.5 3.5 0 0 1 12 22a3.5 3.5 0 0 1-2.7-1.5C6.8 20.5 5 18.5 5 16c0-.9.3-1.8.8-2.5A4.2 4.2 0 0 1 5 11c0-2.5 1.5-4 3-4.5a4 4 0 0 1 4-4Z"/></svg></div>
-          <h4>AI / GenAI</h4>
-          <p>Actively building with LLMs, RAG and MCP for upcoming AI-focused initiatives.</p>
-          <span class="tag2 learn">● actively learning</span>
-        </div>
-      </div>
-      <div class="creds">
-        <div class="cred">
-          <div class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="m8.5 12.5-1.5 8 5-3 5 3-1.5-8"/></svg></div>
-          <div>
-            <div class="k">// certification</div>
-            <h4>Career Essentials in Project Management</h4>
-            <div class="s">Planning, delivery &amp; collaboration · Professional certificate</div>
-          </div>
-        </div>
-        <div class="cred">
-          <div class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.1 4.8L19 9l-3.5 3.4.9 5L12 14.8 7.6 17.4l.9-5L5 9l4.9-1.2L12 3Z"/></svg></div>
-          <div>
-            <div class="k">// approach</div>
-            <h4>Reliable &amp; user-focused</h4>
-            <div class="s">Clean, dependable work, great UX &amp; continuous learning.</div>
-          </div>
-        </div>
-        <div class="cred">
-          <div class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
-          <div>
-            <div class="k">// languages</div>
-            <h4>Trilingual communicator</h4>
-            <div class="s">English &amp; Tamil — Fluent · Hindi — Intermediate</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    </section>
-
-  </main>
-
-  <section class="cta-big" id="contact">
-    <div class="wrap">
-      <span class="num">07 — contact</span>
-      <h2>Let's build<br>something <span class="it">great.</span></h2>
-      <p style="color:var(--text-2); max-width:50ch; margin:18px auto 0; font-size:16px;">I'm always open to conversations around iOS engineering, embedded systems, connected devices, and full-stack software.</p>
-      <a class="mail" href="mailto:lakshmipriya.anbu07@gmail.com">lakshmipriya.anbu07@gmail.com</a>
-      <div class="ways">
-        <a class="btn btn-primary" href="mailto:lakshmipriya.anbu07@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="https://github.com/LakshmiPriyaAnbu" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="http://www.linkedin.com/in/lakshmi-priya-anbarasu-490463206" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="uploads/LakshmiPriya_resume.pdf" download="LakshmiPriyaResume.pdf" target="_blank" rel="noopener">Résumé</a>
-      </div>
+<style>
+#experience{background:var(--lilac);color:var(--ink);padding-bottom:clamp(50px,7vw,110px)}
+#experience .shot{height:min(92vh,56vw);position:relative}
+#experience .shot::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--lilac))}
+#exp{padding:clamp(20px,3vw,48px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,110px)}
+#exp h2{font-size:clamp(38px,4.9vw,92px);margin-bottom:.45em}
+#exp dl:not(.star){margin:1.6em 0 0;display:grid;gap:.8em}dt{font-weight:700}dd{margin:0}
+details{border-top:1px solid var(--ink)}details:last-child{border-bottom:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:4px 18px;align-items:center;padding:15px 0 17px}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(21px,1.9vw,33px);}summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+summary::after{content:"";width:22px;height:22px;border-radius:3px;background:linear-gradient(var(--soft),var(--soft)) center/12px 2px no-repeat,linear-gradient(var(--soft),var(--soft)) center/2px 12px no-repeat,var(--ink);}
+details[open] summary::after{background:linear-gradient(var(--ink),var(--ink)) center/12px 2px no-repeat,#c5964f;}
+.jobs .star{padding-bottom:.9em;margin:0!important}.tk{padding-bottom:1.3em}
+@media(max-width:760px){summary{grid-template-columns:minmax(0,1fr) 24px}summary span{grid-row:2}summary::after{grid-area:1/2}#exp{grid-template-columns:minmax(0,1fr)}#experience .shot{height:62vh}}
+</style>
+<section id="experience" aria-labelledby="eh">
+  <div class="shot"><div class="depth" data-d="devz.webp" data-fx=".52"><img src="dev.webp" alt="A smart kettle, kitchen scale, phone and blood pressure monitor in mulberry and brass" loading="lazy"></div></div>
+  <div id="exp">
+    <div><h2 id="eh">Software for things that pour, weigh and measure</h2>
+      <p>At Greater Goods I take features from idea to production: apps, firmware and voice screens for kettles, scales and health monitors.</p>
+      <dl><div><dt>Software Developer</dt><dd>June 2026 to now</dd></div><div><dt>Junior Software Developer</dt><dd>June 2024 to June 2026</dd></div><div><dt>Junior Software Developer Intern</dt><dd>January to June 2024</dd></div></dl></div>
+    <div class="jobs">
+      <details open name="job"><summary><h3>Weight Gurus (ME App)</h3><span>iOS, on the App Store</span></summary><dl class="star"><dt>Problem</dt><dd>A single health reading means little on its own.</dd><dt>Built</dt><dd>Bluetooth pairing, live readings, trend charts and a dashboard of cards you can rearrange.</dd><dt>Result</dt><dd>People can follow their health over time, not just one number.</dd></dl><p class="tk">Swift, SwiftUI, UIKit, Core Data, BLE<br><a href="https://apps.apple.com/us/app/weight-gurus/id526207936">See Weight Gurus on the App Store</a></p></details>
+      <details name="job"><summary><h3>Sage Kettle</h3><span>iOS, internal</span></summary><dl class="star"><dt>Problem</dt><dd>Nobody wants to install an app to boil water.</dd><dt>Built</dt><dd>An App Clip that opens when you tap an NFC tag, plus the full iOS screens.</dd><dt>Result</dt><dd>You reach the kettle's controls without a full install.</dd></dl><p class="tk">Swift, SwiftUI, App Clips, NFC</p></details>
+      <details name="job"><summary><h3>Sage Nutrition</h3><span>iOS and backend, internal</span></summary><dl class="star"><dt>Problem</dt><dd>Looking up food and typing in weights by hand is slow.</dd><dt>Built</dt><dd>Ingredient search and filters, live weights from a Bluetooth scale, and the APIs behind them.</dd><dt>Result</dt><dd>Weighing food and reading its nutrition happen in one place.</dd></dl><p class="tk">Swift, SwiftUI, BLE, Core Data, REST APIs</p></details>
+      <details name="job"><summary><h3>Kettle on Alexa</h3><span>Echo Show, internal</span></summary><dl class="star"><dt>Problem</dt><dd>With your hands full, a phone is the wrong remote.</dd><dt>Built</dt><dd>Echo Show screens for temperature, presets and schedules, kept in step with the kettle.</dd><dt>Result</dt><dd>You can control the kettle by voice or by touch.</dd></dl><p class="tk">TypeScript, Alexa Skills Kit, APL, REST APIs</p></details>
+      <details name="job"><summary><h3>Device displays</h3><span>Firmware, internal</span></summary><dl class="star"><dt>Problem</dt><dd>A tiny screen has to explain readings and warnings clearly.</dd><dt>Built</dt><dd>Reusable LVGL screens, and checks that send an invalid reading to the right warning.</dd><dt>Result</dt><dd>People see a clear message, not a confusing number.</dd></dl><p class="tk">C, ESP32, LVGL</p></details>
+      <details name="job"><summary><h3>Device test app</h3><span>iOS, internal</span></summary><dl class="star"><dt>Problem</dt><dd>When a device won't connect, it's hard to tell which side failed.</dd><dt>Built</dt><dd>A tool to find, connect, authenticate and read Bluetooth devices, with saved results.</dd><dt>Result</dt><dd>Engineers can check a device before release.</dd></dl><p class="tk">Swift, SwiftUI, UIKit, Core Data, BLE</p></details>
+      <details name="job"><summary><h3>Mobile test automation</h3><span>iOS and Android, internal</span></summary><dl class="star"><dt>Problem</dt><dd>Repeating the same checks by hand on two platforms takes too long.</dd><dt>Built</dt><dd>Automated tests for key app flows, run on real iOS and Android devices.</dd><dt>Result</dt><dd>The same checks run the same way every time.</dd></dl><p class="tk">TypeScript, Jest, end-to-end testing</p></details>
+      <details name="job"><summary><h3>Angular web app</h3><span>Frontend, internal</span></summary><dl class="star"><dt>Problem</dt><dd>Inconsistent screens are harder to use and to maintain.</dd><dt>Built</dt><dd>Responsive workflow screens, shared components and simpler state handling.</dd><dt>Result</dt><dd>Modules look and behave alike, and are easier to change.</dd></dl><p class="tk">Angular, TypeScript, HTML, CSS</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer class="foot wrap">
-    <span>© 2026 Lakshmi Priya A</span>
-    <span>Designed &amp; built · Chennai, India</span>
-  </footer>
+<style>
+#about{background:var(--gold);min-height:100vh;padding:clamp(84px,8vw,130px) var(--pad) clamp(50px,6vw,100px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,110px);align-items:center}
+#me{aspect-ratio:4/5;overflow:clip;border-radius:4px;position:relative;box-shadow:0 30px 70px rgb(30 6 14/.4)}
+#me img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;object-position:50% 20%;display:block}
+#about .t{display:grid;gap:1.15em}
+#about dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1em 2em;margin:.8em 0 0}
+@media(max-width:760px){#about{grid-template-columns:minmax(0,1fr);}}
+</style>
+<section id="about" aria-labelledby="ah">
+  <div id="me"><img src="portrait.webp" alt="Lakshmi Priya smiling, in a plum and gold outfit in front of pink and red flowers" loading="lazy"></div>
+  <div class="t"><h2 id="ah">Always learning, always shipping</h2>
+    <p>Most engineers pick mobile, backend or hardware. I like building across all three, and solving the gaps between them.</p>
+    <p>Right now I'm learning generative AI: language models, retrieval and the tools that connect them to real products.</p>
+    <dl><div><dt>Degree</dt><dd>B.E. Electrical and Electronics Engineering, SSN College of Engineering, 2020 to 2024</dd></div><div><dt>Certificate</dt><dd>Career Essentials in Project Management</dd></div><div><dt>Languages</dt><dd>English and Tamil, fluent. Hindi, intermediate</dd></div><div><dt>Based in</dt><dd>Chennai, India</dd></div></dl></div>
+</section>
 
-</div>
+<style>
+#beyond{background:var(--sage);min-height:100vh;padding:clamp(90px,8vw,130px) var(--pad) clamp(50px,6vw,100px)}
+#beyond>div{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(30px,6vw,110px);align-items:end;margin-bottom:clamp(34px,5vw,80px)}
+.b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21em);gap:6px 40px;align-items:center;border-top:1px solid rgb(248 233 214/.45);padding:.7em 0 .9em}
+.b h3{font-size:clamp(34px,4.6vw,84px);white-space:nowrap}
+@media(max-width:760px){#beyond>div,.b{grid-template-columns:minmax(0,1fr)}.b h3{font-size:11.6vw}}
+</style>
+<section id="beyond" aria-labelledby="bh">
+  <div><h2 id="bh">Beyond engineering</h2><p>Good technology is more than code. I also explore design, storytelling and search, so the things I build are clear and easy to find. I'm putting that into practice at Alderhue, which I'm building alongside my engineering work.</p></div>
+  <div class="b"><h3>Design</h3><p>Interfaces, prototypes and reusable components, planned before they're coded.</p></div>
+  <div class="b"><h3>Search</h3><p>Fast, well-structured websites that people can find on Google.</p></div>
+  <div class="b"><h3>Marketing</h3><p>Knowing who a page is for, and what they need before they act.</p></div>
+  <div class="b"><h3>Writing</h3><p>Website copy, technical docs and product stories in plain words.</p></div>
+</section>
 
-<script src="portfolio/theme.js"></script>
+<style>
+#px{height:230vh;background:var(--sage)}
+#lcd{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#contact{position:absolute;bottom:100vh}
+#end{position:absolute;inset:auto 0 0;padding:0 var(--pad) clamp(22px,4vh,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 60px;align-items:end;opacity:0;color:var(--ink);pointer-events:none}
+#end.on{pointer-events:auto}
+#end .m{display:block;font:600 clamp(19px,2.9vw,54px)/1.1 Fahkwang,Georgia,serif;overflow-wrap:anywhere;margin-top:.35em}
+#end nav{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:flex-end}
+#end nav a,#copy{padding:9px 0}
+#copy{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;padding:9px 0}#copy:focus-visible{outline:3px solid var(--ink)}
+@media(max-width:760px){#end{grid-template-columns:minmax(0,1fr)}#end nav{justify-content:flex-start}}
+</style>
+<section id="px" aria-labelledby="ch">
+  <span id="contact"></span>
+  <div class="pin">
+    <canvas id="lcd" aria-hidden="true"></canvas>
+    <div id="end">
+      <div><h2 class="sr" id="ch">Say hello</h2><p>I'm always open to talking about iOS, connected devices and full-stack software.</p><a class="m" href="mailto:lakshmipriya.anbu07@gmail.com">lakshmipriya.anbu07@gmail.com</a></div>
+      <nav aria-label="Links"><button type="button" id="copy">Copy email</button><a href="https://www.linkedin.com/in/lakshmi-priya-anbarasu-490463206">LinkedIn</a><a href="https://github.com/LakshmiPriyaAnbu">GitHub</a><a href="https://lakshmipriyaanbu.github.io/LP-Portfolio-website/uploads/LakshmiPriya_resume.pdf">Résumé</a></nav>
+    </div>
+  </div>
+</section>
+</main>
+
 <script>
-  (function () {
-    var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-    var map = links.map(function (a) { return { a: a, sec: document.querySelector(a.getAttribute('href')) }; }).filter(function (x) { return x.sec; });
-    if (!map.length) return;
-    function spy() {
-      var y = window.scrollY + 130, cur = map[0];
-      for (var i = 0; i < map.length; i++) { if (map[i].sec.offsetTop <= y) cur = map[i]; }
-      links.forEach(function (a) { a.classList.remove('active'); });
-      cur.a.classList.add('active');
-    }
-    window.addEventListener('scroll', spy, { passive: true });
-    window.addEventListener('resize', spy);
-    spy();
-  })();
-</script>
-<script>
-  (function () {
-    var shows = [].slice.call(document.querySelectorAll('.showcase'));
-    shows.forEach(function (sc) {
-      var main = sc.querySelector('.scr');
-      var url = sc.querySelector('.browser .url');
-      var btns = [].slice.call(sc.querySelectorAll('.thumbs button'));
-      if (!main || !btns.length) return;
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          main.src = b.getAttribute('data-src');
-          if (url) url.textContent = b.getAttribute('data-url');
-          btns.forEach(function (x) { x.classList.remove('active'); });
-          b.classList.add('active');
-        });
-      });
-    });
-  })();
+{
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ss=x=>(x=cl(x),x*x*(3-2*x)), mix=(a,b,t)=>a+(b-a)*t;
+let W=1,H=1,D=1,tall=false,dirty=true,y=scrollY,mx=0,my=0,tx=0,ty=0,lx=-1e5,ly=-1e5;
+const top=e=>e.getBoundingClientRect().top;
+
+/* The key press: 49 rendered frames, driven by one short scroll. */
+const N=49, film=$('#film'), g=film.getContext('2d',{alpha:false}), im=[], order=[0,48];
+for(const st of [12,4,2,1]) for(let i=0;i<N;i+=st) if(!order.includes(i)) order.push(i);
+let nx=0; const pull=()=>{ if(nx>=N) return; const i=order[nx++], a=new Image(); a.onload=()=>{im[i]=a;dirty=true;pull()}; a.onerror=pull; a.src='k/'+String(i).padStart(2,'0')+'.webp' };
+for(let i=0;i<5;i++) pull();
+const PARTS=[[.545,.13],[.632,.35],[.665,.54],[.668,.655],[.632,.8]], hero=$('#hero'), h1=$('h1',hero), parts=$('#parts'), lis=$$('li',parts), wires=$('#wires');
+wires.innerHTML=lis.map(()=>'<path pathLength="1" stroke-dasharray="1"/><circle r="4.5"/>').join('');
+let box=[0,0,1,1];
+function key(){
+  const p=still?(y>H*.55?1:0):cl(y/(H*1.12)), t=ss(p)*.55+p*.45, f=Math.round(t*(N-1));
+  let a=im[f]; for(let d=1;!a&&d<N;d++) a=im[f-d]||im[f+d];
+  if(a){ const iw=a.naturalWidth, ih=a.naturalHeight, hh=tall?H*mix(1,.74,ss((p-.5)/.4)):H, s=Math.max(W/iw,hh/ih)*1.02, w=iw*s, h=ih*s, fx=tall?mix(.62,.66,p):.5;
+    box=[tall?cl(W/2-w*fx,W-w,0):(W-w)/2+mx*W*.008,(hh-h)/2,w,h]; g.setTransform(D,0,0,D,0,0); g.fillStyle='#8a4450'; g.fillRect(0,0,W,H); g.drawImage(a,...box) }
+  const o=1-ss((p-.04)/.2); hero.style.opacity=o; hero.style.visibility=o?'':'hidden'; h1.style.transform=`scaleY(${mix(.3,1,o)})`;
+  const q=(p-.78)/.22; parts.style.visibility=q>0?'visible':'hidden'; parts.style.opacity=ss(q*4);
+  const r0=parts.parentElement.getBoundingClientRect();
+  lis.forEach((l,i)=>{ const u=still?+(q>0):ss(q*2.6-i*.32); l.style.opacity=u; if(tall||q<=0){ wires.style.opacity=0; return } wires.style.opacity=1;
+    const s=l.lastElementChild, R=document.createRange(); R.selectNodeContents(s); const b=R.getBoundingClientRect(), x0=b.right+14, y0=b.top-r0.top+b.height/2, x1=box[0]+box[2]*PARTS[i][0], y1=box[1]+box[3]*PARTS[i][1], xm=Math.max(x0+20,x1-Math.abs(y1-y0)*.6-24);
+    const P=wires.children[i*2], C=wires.children[i*2+1]; P.setAttribute('d',`M${x0},${y0}H${xm}L${x1-24},${y1}H${x1}`); P.setAttribute('stroke-dashoffset',1-u); C.setAttribute('cx',x1); C.setAttribute('cy',y1); C.style.opacity=ss(u*4-3) }) }
+
+/* Every change of screen runs top to bottom. The old screen stays still, brass-edged key tiles fall over it,
+   and the new screen is uncovered behind them, already in its final place. Nothing slides while you read. */
+const wipe=$('#wipe'), wx=wipe.getContext('2d'), holds=$$('.hold');
+const JUMPS=[[$('#key'),$('#work'),'WORK','#205c53'],[holds[0],holds[1],'','#205c53'],[holds[1],holds[2],'','#205c53'],[$('#work'),$('#experience'),'DEVICES','#d2bd9d'],[$('#experience'),$('#about'),'ABOUT','#8a4450'],[$('#about'),$('#beyond'),'BEYOND','#205c53'],[$('#beyond'),$('#px'),'','#205c53']]
+  .map(([a,b,w,c])=>({a,b,w,c,t:0,on:false}));
+const off=e=>{ let t=0; for(;e;e=e.offsetParent) t+=e.offsetTop; return t };
+let drawn=false;
+function jumps(){
+  if(still) return; let live=null;
+  for(const j of JUMPS){ const d=H-(j.t-y); if(d>0&&d<H) live=[j,d/H]; else if(j.on){ j.a.style.transform=j.b.style.transform=j.b.style.clipPath=''; j.on=false } }
+  if(!live){ if(drawn){ wx.setTransform(1,0,0,1,0,0); wx.clearRect(0,0,wipe.width,wipe.height); drawn=false } return }
+  const [j,p]=live, d=p*H; j.on=true; drawn=true;
+  j.a.style.transform=`translateY(${d}px)`; j.b.style.transform=`translateY(${d-H}px)`;
+  const n=tall?6:12, cell=W/n, rows=Math.ceil(H/cell), lead=cell*2.1, late=cell*1.5, f=[], pts=['0px 0px'], a0=Math.floor((n-j.w.length)/2), mid=Math.floor(rows/2);
+  for(let i=0;i<n;i++){ f[i]=p*(H+lead+late+cell*.2)-((i*37)%n)/n*late; const h=cl(f[i]-lead,0,H); pts.push(`${i*cell}px ${h}px`,`${(i+1)*cell+.5}px ${h}px`) }
+  pts.push('100% 0px'); j.b.style.clipPath=`polygon(${pts.join()})`;
+  wx.setTransform(D,0,0,D,0,0); wx.clearRect(0,0,W,H); wx.textAlign='center'; wx.textBaseline='middle';
+  for(let i=0;i<n;i++) for(let r=0;r<rows;r++){ const Y0=r*cell, clip=cl(f[i]-lead,0,H); if(Y0+cell<=clip) continue; const q=ss((f[i]-Y0)/(cell*1.35)); if(q<=0) break;
+    const m=cell*mix(.55,1,q)+1.8*ss((q-.9)/.08), X=i*cell+(cell-m)/2, Y=Y0+(cell-m)/2-(1-q)*cell*.5, R=cell*.12*(1-q**4);
+    wx.save(); wx.beginPath(); wx.rect(0,clip,W,H); wx.clip(); wx.globalAlpha=Math.min(1,q*3); wx.fillStyle=j.c; wx.beginPath(); wx.roundRect(X,Y,m,m,R); wx.fill();
+    if(q<.93){ wx.globalAlpha=ss((1-q)*1.6)*.9; wx.strokeStyle='#e3bb7e'; wx.lineWidth=1.5; wx.stroke() }
+    const ch=r===mid&&j.w[i-a0]; if(ch){ wx.globalAlpha=q; wx.fillStyle=j.c==='#d2bd9d'?'#35101f':'#f8e9d6'; wx.font=`600 ${cell*.42}px Fahkwang`; wx.fillText(ch,X+m/2,Y+m/2) } wx.restore() } }
+
+/* Depth pictures: near parts move more than far ones, with the pointer and with the scroll. */
+const deps=$$('.depth').map(box=>{ const o={box,ok:false}, img=$('img',box), dz=new Image(), c=document.createElement('canvas'), gl=c.getContext('webgl',{antialias:false}); if(!gl||still) return o;
+  const start=()=>{ if(!img.complete||!img.naturalWidth||!dz.complete||!dz.naturalWidth||o.ok) return;
+    const sh=(t,s)=>{const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);return q}, P=gl.createProgram();
+    gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(P,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 v;uniform sampler2D I,Z;uniform vec4 B;uniform vec2 O;void main(){vec2 u=B.xy+v*B.zw;vec2 q=u;for(int i=0;i<4;i++){float d=texture2D(Z,q).r;q=u-O*(d-.45);}gl_FragColor=texture2D(I,clamp(q,.001,.999));}'));
+    gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+    [img,dz].forEach((s,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)});
+    gl.uniform1i(gl.getUniformLocation(P,'I'),0);gl.uniform1i(gl.getUniformLocation(P,'Z'),1);Object.assign(o,{gl,c,B:gl.getUniformLocation(P,'B'),O:gl.getUniformLocation(P,'O'),r:img.naturalWidth/img.naturalHeight,ok:true}); box.append(c); dirty=true };
+  img.loading='eager'; img.addEventListener('load',start); dz.onload=start; dz.src=box.dataset.d; start(); return o });
+function depth(o){ if(!o.ok) return; const R=o.box.getBoundingClientRect(); if(R.top>H||R.bottom<0) return; const k=Math.min(D,1.75), w=Math.round(R.width*k), h=Math.round(R.height*k); if(o.c.width!==w||o.c.height!==h){o.c.width=w;o.c.height=h}
+  const z=.94, a=R.width/R.height, bw=(a>o.r?1:a/o.r)*z, bh=(a>o.r?o.r/a:1)*z, fx=+o.box.dataset.fx, s=cl(top(o.box.closest('.hold,.shot'))/H,-1,1);
+  o.gl.viewport(0,0,w,h); o.gl.uniform4f(o.B,cl(fx-bw/2,(1-z)/2,1-(1-z)/2-bw)*(a>o.r?0:1)+(a>o.r?(1-bw)/2:0),(1-bh)/2,bw,bh); o.gl.uniform2f(o.O,mx*.05,my*.04-s*.07); o.gl.drawArrays(o.gl.TRIANGLES,0,3) }
+
+/* Last screen: start inside one jade sub-pixel, pull back until mulberry, jade and champagne blend into light. */
+const lcd=$('#lcd'), gl=lcd.getContext('webgl',{antialias:false}), end=$('#end'), px=$('#px'); let U={},cols=150,rn=90,fc=[0,0];
+if(gl){
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}, P=gl.createProgram();
+  gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 R,S,F,G,C;uniform float Z,M,A;uniform sampler2D T;
+  void main(){vec2 q=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),w=(q-S)/Z+F,c=floor(w),f=w-c;
+  float on=1.-texture2D(T,(c+.5)/G).r;if(c.x<0.||c.y<0.||c.x>=G.x||c.y>=G.y)on=1.;
+  float s=floor(f.x*3.),u=fract(f.x*3.);vec3 col=s<1.?vec3(.541,.267,.314):s<2.?vec3(.125,.361,.325):vec3(.824,.741,.616);
+  float px=1.5/Z,gx=smoothstep(0.,px*3.+.02,min(u,1.-u)-.06),gy=smoothstep(0.,px+.01,min(f.y,1.-f.y)-.03);
+  vec3 gap=vec3(.945,.894,.816),ink=vec3(.208,.063,.122);vec3 sub=mix(gap,mix(ink,col,on),mix(1.,gx*gy,M));
+  float e=max(smoothstep(8.,46.,Z/A),1.-smoothstep(0.,1.,distance(q,C)/(R.y*.2)));
+  gl_FragColor=vec4(mix(mix(ink,gap,on),sub,e),1.);}`)); gl.linkProgram(P); gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); const l=gl.getAttribLocation(P,'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  for(const n of 'RSFGZMAC') U[n]=gl.getUniformLocation(P,n); gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+}
+function letters(){ if(!gl) return; cols=tall?64:150; rn=Math.ceil(cols*H/W); const c=document.createElement('canvas'); c.width=cols; c.height=rn; const x=c.getContext('2d',{willReadFrequently:true});
+  x.fillStyle='#000'; x.fillRect(0,0,cols,rn); x.fillStyle='#fff'; const word='hello'; let fs=100; x.font=`600 ${fs}px Fahkwang`; fs=Math.min(fs*(cols*.9)/x.measureText(word).width,rn*(tall?.4:.6)); x.font=`600 ${fs}px Fahkwang`;
+  x.fillText(word,(cols-x.measureText(word).width)/2,rn*(tall?.44:.6)); const d=x.getImageData(0,0,cols,rn); for(let i=0;i<d.data.length;i+=4) d.data[i]=d.data[i+1]=d.data[i+2]=d.data[i]>110?255:0;
+  let best=1e9; for(let j=0;j<rn;j++) for(let i=0;i<cols;i++) if(!d.data[(j*cols+i)*4]){ const q=Math.hypot(i-cols/2,j-rn*.4); if(q<best){best=q;fc=[i+.5,j+.5]} }
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,d); for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST); for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE) }
+function pixel(){ const t=JUMPS[6].t-y; if(t>H) return; const p=still?1:cl(-t/(px.offsetHeight-H)), e=ss(p/.78), k=Math.min(D,1.5), w=lcd.width, h=lcd.height, z1=w/cols, z0=Math.max(w*3.6,h*1.25), z=z0*Math.pow(z1/z0,e);
+  end.style.opacity=ss((p-.72)/.14); end.classList.toggle('on',p>.8); if(!gl){ px.style.background='#f1e4d0'; return }
+  gl.viewport(0,0,w,h); gl.uniform2f(U.R,w,h); gl.uniform2f(U.S,mix(w/2,fc[0]*z1,e),mix(h/2,fc[1]*z1,e)); gl.uniform2f(U.F,...fc); gl.uniform2f(U.G,cols,rn); gl.uniform1f(U.Z,z); gl.uniform1f(U.A,k); gl.uniform1f(U.M,ss(e/.06)); gl.uniform2f(U.C,p>.8?lx*k:-1e5,ly*k); gl.drawArrays(gl.TRIANGLES,0,3) }
+
+const place=()=>{ for(const j of JUMPS) j.t=off(j.b); for(const a of navs) a.y=off(a.t); dirty=true };
+const me=$('#me'), meI=$('#me img'), head=$('header'), navs=$$('header a[href^="#"]:not(.n)').map(a=>(a.t=a.hash==='#contact'?$('#px'):$(a.hash),a)); let py=0, last='';
+function size(){ W=document.documentElement.clientWidth; H=innerHeight; D=Math.min(devicePixelRatio||1,2); tall=W<=760||W<=H; film.width=W*D; film.height=H*D; g.fillStyle='#8a4450'; g.fillRect(0,0,film.width,film.height); const k=Math.min(D,1.5); lcd.width=W*k; lcd.height=H*k;
+  wipe.width=W*D; wipe.height=H*D; place(); letters(); dirty=true }
+function tick(){ y=scrollY; mx=mix(mx,still?0:tx,.07); my=mix(my,still?0:ty,.07); const k=[y,mx.toFixed(3),my.toFixed(3),lx,ly].join();
+  if(k!==last||dirty){ last=k; dirty=false; jumps(); if(y<H*3.6) key(); deps.forEach(depth); pixel();
+    if(!still){ const r=me.getBoundingClientRect(); if(r.top<H&&r.bottom>0) meI.style.transform=`translateY(${cl((r.top+r.height/2-H/2)/H,-1,1)*7}%)` }
+    if(Math.abs(y-py)>3){ head.classList.toggle('bar',y>H*.3); py=y; let cur=null; for(const a of navs) if(a.y-y<H*.4) cur=a; for(const a of navs) a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current') } }
+  requestAnimationFrame(tick) }
+addEventListener('resize',size); addEventListener('pointermove',e=>{ if(e.pointerType==='mouse'){ tx=.5-e.clientX/W; ty=.5-e.clientY/H; lx=e.clientX; ly=e.clientY } });
+/* Enter on the first screen presses the key. */
+addEventListener('keydown',e=>{ if(e.key==='Enter'&&y<H*.4&&!e.target.closest('a,button')){ e.preventDefault(); if(still) return scrollTo(0,H*1.12); const a=scrollY,b=H*1.14,t0=performance.now(); let stop=0; addEventListener('wheel',()=>stop=1,{once:true,passive:true}); const s=n=>{ if(stop) return; const u=cl((n-t0)/2600); scrollTo({top:mix(a,b,ss(u)),behavior:'instant'}); if(u<1) requestAnimationFrame(s) }; requestAnimationFrame(s) } });
+document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); scrollTo({top:a.hash==='#contact'?JUMPS[6].t+px.offsetHeight-H:a.hash==='#key'?0:off($(a.hash))+1,behavior:'instant'}); dirty=true });
+$('#copy').addEventListener('click',async e=>{ const b=e.currentTarget; try{ await navigator.clipboard.writeText($('#end .m').textContent); b.textContent='Copied' }catch{ b.textContent='Select the address to copy it' } setTimeout(()=>b.textContent='Copy email',2200) });
+size(); tick(); document.fonts.load('600 40px Fahkwang').then(size); new ResizeObserver(()=>{ if(!JUMPS.some(j=>j.on)) place() }).observe(document.body); addEventListener('load',size);
+}
 </script>
 </body>
 </html>
