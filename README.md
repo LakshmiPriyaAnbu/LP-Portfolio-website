@@ -2,7 +2,7 @@
 
 **[Play it: lakshmipriyaanbu.github.io/LP-Portfolio-website](https://lakshmipriyaanbu.github.io/LP-Portfolio-website/)**
 
-I'm Lakshmi Priya A, a software developer in Chennai. You can call me LP. Walk with me through eight tiny levels: college, first job, iPhone apps, smart devices, three projects and the things I like.
+I'm Lakshmi Priya A, a software developer in Chennai. You can call me LP. Walk with me through six tiny levels: college, first job, iPhone and Android apps, smart devices, a project gallery and the things I like.
 
 ![LP waving beside a giant light bulb](share.jpg)
 
