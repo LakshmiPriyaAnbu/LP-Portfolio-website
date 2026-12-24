@@ -4,7 +4,7 @@
 
 GitHub Pages publishes only the `main` branch, so the first three links use raw.githack.com, a free preview service for public repositories. It can take a few minutes to show new changes.
 
-Walk with LP through eight tiny levels: college, first job, iPhone apps, smart devices, three projects and the things she likes. Each level has one simple task, one friend and one short story card. Every level can be skipped, and "Read as a page" shows everything at once.
+Walk with LP through six tiny levels: college, first job, iPhone and Android apps, smart devices, a project gallery and the things she likes. Each level has one simple task, one friend and one short story card. Every level can be skipped, and "Read as a page" shows everything at once.
 
 - `index.html`: the words on every card, the menus and the reading page
 - `game.js`: levels, dialogue, walking and camera, using Three.js
